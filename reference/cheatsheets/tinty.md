@@ -58,10 +58,10 @@ name = "tinted-shell"
 path = "https://github.com/tinted-theming/tinted-shell"
 themes-dir = "scripts"
 supported-systems = ["base16", "base24"]
-hook = "sh \"$TINTY_THEME_FILE_PATH\""
+hook = "cp \"$TINTY_THEME_FILE_PATH\" /tmp/tinty-selected-theme"
 ```
 
-이 예시는 **셸용 Item의 구성 형태**를 보여 준다. 실제 셸에 어떤 방식으로 반영되는지는 선택한 Item의 공식 예제와 셸 실행 방식에 맞춰 조정한다. `path`는 Git URL 또는 로컬 디렉터리, `themes-dir`은 배포된 테마 파일의 하위 경로다. `supported-systems`는 호환 색상 체계(기본 `base16`)를 명시한다.
+이 예시는 **테마 파일을 임시 경로에 복사하는 Hook의 구조**를 보여 준다. 실제 셸에서 색상을 활성화하려면 선택한 Item의 공식 예제에 맞춰 별도 적용 명령을 구성한다. `path`는 Git URL 또는 로컬 디렉터리, `themes-dir`은 배포된 테마 파일의 하위 경로다. `supported-systems`는 호환 색상 체계(기본 `base16`)를 명시한다.
 
 | 조정 대상 | 키 | 의미 |
 |---|---|---|
