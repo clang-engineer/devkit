@@ -4034,7 +4034,14 @@
           {
             "name": "chezmoi",
             "tool_id": "chezmoi",
-            "description": "dotfiles를 source/target 모델로 선언적으로 관리한다."
+            "description": "dotfiles를 source/target 모델로 선언적으로 관리한다.",
+            "url": "https://www.chezmoi.io/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://www.chezmoi.io/"
+              }
+            ]
           },
           {
             "name": "tinty",
@@ -4050,6 +4057,39 @@
               }
             ],
             "tags": []
+          },
+          {
+            "name": "Home Manager",
+            "description": "Nix 기반 사용자 패키지와 dotfiles의 선언적 관리",
+            "url": "https://nix-community.github.io/home-manager/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://nix-community.github.io/home-manager/"
+              }
+            ]
+          },
+          {
+            "name": "yadm",
+            "description": "Git 기반 dotfiles 관리",
+            "url": "https://yadm.io/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://yadm.io/"
+              }
+            ]
+          },
+          {
+            "name": "GNU Stow",
+            "description": "심볼릭 링크 기반 파일 배치 관리",
+            "url": "https://www.gnu.org/software/stow/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://www.gnu.org/software/stow/"
+              }
+            ]
           }
         ],
         "relations": [],
@@ -4249,7 +4289,58 @@
           {
             "name": "mise",
             "tool_id": "mise",
-            "description": "여러 언어 런타임 버전과 작업 환경을 통합 관리한다."
+            "description": "여러 언어 런타임 버전과 작업 환경을 통합 관리한다.",
+            "url": "https://mise.jdx.dev/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://mise.jdx.dev/"
+              }
+            ]
+          },
+          {
+            "name": "asdf",
+            "description": "플러그인 기반 런타임 버전 관리",
+            "url": "https://asdf-vm.com/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://asdf-vm.com/"
+              }
+            ]
+          },
+          {
+            "name": "devenv",
+            "description": "Nix 기반 프로젝트 개발 환경 구성",
+            "url": "https://devenv.sh/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://devenv.sh/"
+              }
+            ]
+          },
+          {
+            "name": "Devbox",
+            "description": "Nix 기반 격리 개발 환경",
+            "url": "https://www.jetify.com/docs/devbox/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://www.jetify.com/docs/devbox/"
+              }
+            ]
+          },
+          {
+            "name": "pixi",
+            "description": "Conda 기반 프로젝트 환경 및 의존성 관리",
+            "url": "https://pixi.sh/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://pixi.sh/"
+              }
+            ]
           }
         ],
         "relations": [
@@ -4722,6 +4813,101 @@
             "url": "https://github.com/search?q=topic%3Asecrets-management&type=repositories&s=stars&o=desc"
           }
         ]
+      },
+      {
+        "id": "package-managers",
+        "name": "System Package Managers",
+        "domain": "domain:environment",
+        "why": "",
+        "commands": [
+          {
+            "name": "Homebrew",
+            "description": "macOS와 Linux 패키지 관리",
+            "url": "https://docs.brew.sh/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://docs.brew.sh/"
+              }
+            ]
+          },
+          {
+            "name": "Nix",
+            "description": "패키지 및 재현 가능한 빌드 환경 관리",
+            "url": "https://nix.dev/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://nix.dev/"
+              }
+            ]
+          },
+          {
+            "name": "Guix",
+            "description": "선언적 패키지 및 환경 관리",
+            "url": "https://guix.gnu.org/manual/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://guix.gnu.org/manual/"
+              }
+            ]
+          },
+          {
+            "name": "Scoop",
+            "description": "Windows 명령줄 패키지 관리",
+            "url": "https://scoop.sh/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://scoop.sh/"
+              }
+            ]
+          },
+          {
+            "name": "WinGet",
+            "description": "Windows 패키지 관리",
+            "url": "https://learn.microsoft.com/windows/package-manager/winget/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://learn.microsoft.com/windows/package-manager/winget/"
+              }
+            ]
+          }
+        ],
+        "relations": []
+      },
+      {
+        "id": "declarative-system-managers",
+        "name": "Declarative System Management",
+        "domain": "domain:environment",
+        "why": "",
+        "commands": [
+          {
+            "name": "NixOS",
+            "description": "Nix 기반 선언적 Linux 배포판",
+            "url": "https://nixos.org/",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://nixos.org/"
+              }
+            ]
+          },
+          {
+            "name": "nix-darwin",
+            "description": "Nix 기반 macOS 시스템 설정 관리",
+            "url": "https://github.com/nix-darwin/nix-darwin",
+            "official": [
+              {
+                "label": "공식 문서",
+                "url": "https://github.com/nix-darwin/nix-darwin"
+              }
+            ]
+          }
+        ],
+        "relations": []
       }
     ],
     "domains": [
