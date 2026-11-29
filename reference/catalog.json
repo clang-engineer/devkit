@@ -4035,6 +4035,21 @@
             "name": "chezmoi",
             "tool_id": "chezmoi",
             "description": "dotfiles를 source/target 모델로 선언적으로 관리한다."
+          },
+          {
+            "name": "tinty",
+            "tool_id": "tinty",
+            "kind": "cli",
+            "role": "Scheme 기반의 여러 개발 도구 테마 관리",
+            "description": "Base16·Base24·Tinted8 Scheme 및 도구별 테마를 동기화하고 선택·적용하는 CLI 관리자",
+            "url": "https://github.com/tinted-theming/tinty",
+            "official": [
+              {
+                "label": "Tinty CLI·설정 문서",
+                "url": "https://github.com/tinted-theming/tinty#cli"
+              }
+            ],
+            "tags": []
           }
         ],
         "relations": [],
@@ -4859,6 +4874,31 @@
               "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/yazi.md"
             },
             "file": "yazi.md"
+          }
+        ]
+      },
+      {
+        "title": "테마 & 외형",
+        "items": [
+          {
+            "slug": "tinty",
+            "name": "Tinty",
+            "desc": "Base16·Base24·Tinted8 Scheme 공급·탐색·생성·도구별 적용과 Hook 연동",
+            "official": [
+              {
+                "label": "Tinty README",
+                "url": "https://github.com/tinted-theming/tinty"
+              },
+              {
+                "label": "Tinty Usage",
+                "url": "https://github.com/tinted-theming/tinty/blob/main/USAGE.md"
+              }
+            ],
+            "custom": {
+              "label": "Tinty — Scheme·Template·Item·Hook 구조",
+              "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/tinty.md"
+            },
+            "file": "tinty.md"
           }
         ]
       },
