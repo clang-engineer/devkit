@@ -39,6 +39,12 @@
 | [ghostty.md](ghostty.md) | Ghostty 창·탭·분할의 관계 |
 | [yazi.md](yazi.md) | Yazi — Rust TUI 파일 매니저 |
 
+## 테마 & 외형
+
+| 파일 | 설명 |
+|---|---|
+| [tinty.md](tinty.md) | Tinty — Scheme 공급·탐색·생성·적용·Hook과 도구별 색상 연결 |
+
 ## 검색·HTTP·작업 실행·측정
 
 | 파일 | 설명 |
