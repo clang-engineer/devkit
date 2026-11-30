@@ -3499,6 +3499,14 @@
           ]
         },
         {
+          "name": "Vertica",
+          "description": "분산 컬럼형 분석 DB다. vsql·JDBC·ODBC로 SQL을 실행하며 스키마·역할·Projection으로 접근과 저장을 관리한다.",
+          "url": "https://docs.vertica.com/",
+          "tags": [
+            "base"
+          ]
+        },
+        {
           "name": "Harlequin",
           "description": "여러 DB 어댑터를 지원하는 터미널 SQL IDE",
           "tldr": "harlequin",

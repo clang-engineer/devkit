@@ -92,6 +92,7 @@
 | [elasticsearch.md](elasticsearch.md) | Elasticsearch 분산 저장·검색·운영 |
 | [kibana.md](kibana.md) | Kibana 데이터 탐색·KQL·시각화·대시보드 |
 | [harlequin.md](harlequin.md) | Harlequin 기본 조작·SQL 실행·결과 내보내기·PostgreSQL DB 선택·Adapter 진단 |
+| [vertica.md](vertica.md) | Vertica 세션·스키마·유효 권한·작업용/임시 테이블·분석과 진단 |
 
 ## Git & 버전 관리
 

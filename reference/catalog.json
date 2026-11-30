@@ -3470,6 +3470,14 @@
             ]
           },
           {
+            "name": "Vertica",
+            "description": "분산 컬럼형 분석 DB다. vsql·JDBC·ODBC로 SQL을 실행하며 스키마·역할·Projection으로 접근과 저장을 관리한다.",
+            "url": "https://docs.vertica.com/",
+            "tags": [
+              "base"
+            ]
+          },
+          {
             "name": "Harlequin",
             "description": "여러 DB 어댑터를 지원하는 터미널 SQL IDE",
             "tldr": "harlequin",
@@ -5263,6 +5271,22 @@
       {
         "title": "데이터",
         "items": [
+          {
+            "slug": "vertica",
+            "name": "Vertica",
+            "desc": "SQL 세션·스키마·유효 권한과 작업용/임시 테이블의 수명, 분석·적재·오류 진단을 정리한다.",
+            "official": [
+              {
+                "label": "Vertica documentation",
+                "url": "https://docs.vertica.com/"
+              }
+            ],
+            "custom": {
+              "label": "Vertica — SQL 세션·스키마·권한·작업 테이블",
+              "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/vertica.md"
+            },
+            "file": "vertica.md"
+          },
           {
             "slug": "elasticsearch",
             "name": "Elasticsearch",
