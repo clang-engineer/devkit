@@ -4,6 +4,21 @@
 
 **설계 원칙**: Portable(대상 OS용 환경을 패키징), Hermetic(별도 HOME·XDG 사용), Careful(전송할 설정을 명시적으로 선택). 시스템 설치나 root 권한 없이 사용할 수 있지만, 원격 계정의 권한과 서버 정책은 그대로 적용된다.
 
+## 빠른 참조
+
+| 목적 | 명령 |
+|---|---|
+| 접속 (설정의 기본 셸 사용) | `xxh myhost` |
+| Fish 선택 | `xxh myhost +s fish` |
+| 원격 설치 승인 | `xxh myhost +i` |
+| 로컬 패키지 설치 / 목록 | `xxh +I PACKAGE` / `xxh +L` |
+| 로컬 패키지 재설치 / 제거 | `xxh +RI PACKAGE` / `xxh +R PACKAGE` |
+| 로컬 원본에서 설치 | `xxh +I "xxh-plugin-prerun-mytools+path+$HOME/mytools"` |
+| 원격 패키지 재배포 | `xxh myhost +if` |
+| 상세 진단 | `xxh myhost +vv` |
+
+> 로컬 패키지 설치(`+I`), 원격 설치 승인(`+i`), 원격 재배포(`+if`)는 서로 다른 작업이다. `+iff`는 원격 HOME 전체를 삭제하므로 일상적인 갱신에 사용하지 않는다.
+
 ## 작동 모델 — 로컬 패키지 → 원격 환경 → 셸
 
 ```text
@@ -120,6 +135,35 @@ xxh +I https://github.com/OWNER/xxh-shell-NAME/tree/BRANCH
 xxh +I xxh-shell-NAME+git+https://github.com/OWNER/REPO.git
 ```
 
+### 로컬 플러그인 등록 — 직접 작성한 스크립트 연결
+
+일반 다운로드 스크립트를 xxh에 직접 등록하는 것이 아니라, xxh의 빌드·초기화 규약에 맞춘 패키지를 설치한다. 원본 경로는 사용자가 자유롭게 정할 수 있다.
+
+```text
+~/mytools/                    사용자 관리 원본
+├── build.sh                  로컬 다운로드·빌드
+└── prerun.sh                 원격 초기화
+          │
+          │ +I 이름+path+절대경로
+          ▼
+~/.xxh/                       xxh 관리 영역
+          │
+          │ SSH 전송
+          ▼
+원격 prerun → 선택한 셸 실행
+```
+
+```sh
+xxh +I "xxh-plugin-prerun-mytools+path+$HOME/mytools"
+xxh +L
+xxh myhost +s fish +if
+# 원본 변경 후 재설치·재배포
+xxh +RI "xxh-plugin-prerun-mytools+path+$HOME/mytools"
+xxh myhost +s fish +if
+```
+
+위 예시는 실제 플러그인 원본이 준비되어 있다는 전제다. 빌드 스크립트는 배포할 build 디렉터리와 필요한 파일을 구성해야 한다. 디렉터리에 파일을 놓기만 하면 임의의 스크립트가 자동 실행되는 것은 아니다. [공식 개발 예제](https://github.com/xxh/cookiecutter-xxh-plugin-prerun)와 [로컬 Prerun 개발 가이드](https://clang-engineer.github.io/posts/terminal/2026-12-01-xxh-local-plugin-development/)를 참고한다.
+
 ## 3. 설정 — 반복할 옵션을 호스트별로 저장
 
 기본 파일은 `~/.config/xxh/config.xxhc`다. XDG 설정을 사용하면 `$XDG_CONFIG_HOME/xxh/config.xxhc`, 다른 파일은 `+xc FILE`로 지정한다.
@@ -147,7 +191,70 @@ hosts:
 
 명령줄의 `+s fish`는 설정의 Bash 기본값을 이번 접속에서 덮어쓴다. `+I`를 설정에 선언했다면 매번 수동 설치할 필요는 없지만, 이미 설치한 패키지를 다시 빌드하는 옵션은 아니다.
 
-### Fish userconfig — 설정 반영과 원격 갱신
+### Fish userconfig — 설정·바이너리 배포
+
+#### 바이너리를 준비하는 세 가지 방법
+
+| 방법 | 다운로드 담당 | xxh 연동 |
+|---|---|---|
+| 수동 또는 별도 셸 스크립트 | 사용자·curl 등 | userconfig staging에 배치 |
+| 기존/직접 만든 xxh 플러그인 | 플러그인의 build.sh | +I로 패키지 설치 |
+| chezmoi externals | chezmoi 내장 기능 | userconfig staging에 배치 |
+
+Shell plugin에도 바이너리를 동봉할 수 있다. Prerun은 여러 셸이 공통으로 사용하는 도구 및 환경을 준비하기 좋은 확장 지점이지만, 자동 OS·CPU 탐지를 보장하지는 않는다.
+
+#### 실제 chezmoi 연동 예시
+
+[dotfiles](https://github.com/clang-engineer/dotfiles)는 Fish와 fish-userconfig 두 패키지만 선언하고, 외부 CLI 도구는 chezmoi externals로 준비한다.
+
+```yaml
+hosts:
+  ".*":
+    +s: fish
+    +I:
+      - xxh-shell-fish
+      - xxh-plugin-fish-userconfig
+```
+
+```text
+chezmoi/
+├── .chezmoidata/xxh.yaml            URL·아카이브 경로·SHA256
+├── dot_config/xxh/config.xxhc.tmpl  xxh 패키지 선언
+└── dot_xxh/dot_xxh/config/
+    └── xxh-plugin-fish-userconfig/fish/
+        └── bin/.chezmoiexternal.toml.tmpl
+                        │
+                        │ chezmoi apply
+                        ▼
+로컬 ~/.xxh/.xxh/config/xxh-plugin-fish-userconfig/fish/bin/
+                        │
+                        │ xxh 빌드·SSH 전송
+                        ▼
+원격 ~/.xxh/.config/fish/bin/
+                        │
+                        └── Fish 설정에서 PATH 등록
+```
+
+다운로드 위치는 external 명세가 있는 소스 디렉터리의 대상 경로와 항목 이름으로 결정된다. `dot_` 접두사는 실제 점 파일 경로에 매핑된다. xxh는 YAML을 직접 읽지 않는다.
+
+| external type | 용도 |
+|---|---|
+| `file` | 단일 파일 (jq 등) |
+| `archive-file` | 아카이브 내부 특정 파일 (fzf, rg 등) |
+| `archive` | 전체 런타임 트리 (Neovim 등) |
+
+현재 dotfiles에서는 Linux x86_64용 fzf, rg, fd, bat, jq, zoxide, Starship, Lazygit를 준비한다. Vim 설정은 동봉하지만 Vim 실행 파일은 원격 설치본에 의존한다. Neovim을 추가한다면 실행 파일뿐 아니라 런타임 전체와 설정 경로를 고려해야 하며, 플러그인은 원격 네트워크가 허용될 때 자체 관리자로 설치할 수 있다.
+
+```sh
+# 현재 dotfiles 기준: xxh 관련 파일만 적용
+chezmoi apply --exclude=scripts ~/.config/xxh ~/.xxh
+ls -la ~/.xxh/.xxh/config/xxh-plugin-fish-userconfig/fish/bin/
+xxh myhost +i
+```
+
+자세한 구성은 [dotfiles 설치 문서](https://github.com/clang-engineer/dotfiles/blob/main/docs/setup.md#optional-portable-remote-shells-xxh)와 [chezmoi externals 문서](https://www.chezmoi.io/reference/special-files/chezmoiexternal-format/)를 참고한다.
+
+#### 설정 선별 및 갱신
 
 [Fish userconfig 플러그인](https://github.com/xxh/xxh-plugin-fish-userconfig)은 로컬의 `~/.xxh/.xxh/config/xxh-plugin-fish-userconfig/fish/`를 빌드에 묶고, 원격 xxh 세션의 `$XDG_CONFIG_HOME/fish/`에 복사한다. 가져갈 `config.fish`, `functions/`, `completions/`, `conf.d/` 등을 이 준비 디렉터리에 선별해서 둔다. 플러그인이 비밀정보를 걸러 주지는 않으므로 secrets·`fish_variables`·히스토리는 넣지 않는다.
 
@@ -164,7 +271,7 @@ hosts:
 이미 준비·배포한 설정을 갱신할 때는 **로컬 준비 파일 → 로컬 빌드 → 원격 패키지**를 각각 반영한다.
 
 ```sh
-chezmoi apply                             # 준비 파일을 chezmoi로 관리하는 경우에만
+chezmoi apply --exclude=scripts ~/.config/xxh ~/.xxh  # 현재 dotfiles 기준
 xxh +RI xxh-plugin-fish-userconfig        # 로컬 준비 파일로 플러그인 재빌드
 xxh myhost +s fish +if                    # 원격 패키지 재배포·접속
 ```
@@ -231,13 +338,13 @@ Fish는 공식 지원표에서 아직 미구현이므로 일반 xxh 접속과 us
 | 셸 프레임워크 연동 | [Oh My Bash](https://github.com/xxh/xxh-plugin-bash-ohmybash), [Oh My Zsh](https://github.com/xxh/xxh-plugin-zsh-ohmyzsh), [Fisher](https://github.com/xxh/xxh-plugin-fish-fisher) | 기존 프레임워크·플러그인 관리자를 xxh 셸에 연결 |
 | Fish 설정 전송 | [userconfig](https://github.com/xxh/xxh-plugin-fish-userconfig) | 승인한 Fish 설정 트리를 빌드·전송; 실행 파일 자동 설치와는 별개 |
 | 공통 prerun | [core](https://github.com/xxh/xxh-plugin-prerun-core), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles) | 셸 시작 전 도구·설정 준비; core는 xxh-sudo·xxh-tmux 등 제공 |
-| 공통 도구 | [Starship](https://github.com/xxh/xxh-plugin-prerun-starship), [zoxide](https://github.com/xxh/xxh-plugin-prerun-zoxide), [Python](https://github.com/xxh/xxh-plugin-prerun-python) | 프롬프트·디렉터리 탐색·Python 런타임 준비; 실제 지원 버전과 빌드 요구사항 확인 |
+| 공통 도구 | [Starship](https://github.com/izissise/xxh-plugin-prerun-starship), [zoxide](https://github.com/xxh/xxh-plugin-prerun-zoxide), [Python](https://github.com/xxh/xxh-plugin-prerun-python) | 프롬프트·디렉터리 탐색·Python 런타임 준비; 실제 지원 버전과 빌드 요구사항 확인 |
 | 제작 템플릿 | [shell-example](https://github.com/xxh/xxh-shell-example), [prerun cookiecutter](https://github.com/xxh/cookiecutter-xxh-plugin-prerun) | 개인 셸 entrypoint·공통 플러그인을 만드는 출발점 |
 
 ### 공통 prerun 사용 예시
 
 ```sh
-xxh +I xxh-plugin-prerun-starship +I xxh-plugin-prerun-zoxide
+xxh +I https://github.com/izissise/xxh-plugin-prerun-starship +I xxh-plugin-prerun-zoxide
 xxh myhost +s fish +if
 ```
 
@@ -245,6 +352,8 @@ xxh myhost +s fish +if
 
 ## 참고
 
+- [xxh 구조와 배포 흐름](https://clang-engineer.github.io/posts/terminal/2026-12-01-xxh-portable-remote-shell/)
+- [로컬 Prerun 플러그인 개발과 등록](https://clang-engineer.github.io/posts/terminal/2026-12-01-xxh-local-plugin-development/)
 - [x-cmd 한국어 소개 — 설치·설계·활용 사례](https://www.x-cmd.com/ko/install/xxh-xxh/)
 - [공식 README — 설치·지원 셸·사용법](https://github.com/xxh/xxh)
 - [공식 Wiki — 설정 파일](https://github.com/xxh/xxh/wiki#config-file)
