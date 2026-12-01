@@ -82,6 +82,8 @@ export EDITOR=vim
 | `chezmoi diff` | 실제 내용 차이 확인 |
 | `chezmoi apply --dry-run` | 적용할 작업 미리보기 |
 | `chezmoi apply` | Target을 Destination에 반영 |
+| `chezmoi apply ~/.config/fish` | 지정한 대상만 적용; 디렉터리는 기본적으로 재귀 적용 |
+| `chezmoi apply --exclude=scripts ~/.config/fish` | 지정한 대상에서 Script 실행을 제외 |
 | `chezmoi verify` | Destination이 Target과 일치하는지 검사 |
 
 ```sh
@@ -90,6 +92,10 @@ chezmoi apply --dry-run      # 적용 동작 미리보기
 chezmoi apply                # 실제 적용
 chezmoi verify               # 적용 후 확인
 ```
+
+**평소에는 인자 없는 `chezmoi apply`면 충분하다.** 부분 적용은 특정 설정만 확인·반영할 때 쓰는 선택 사항이지 별도 필수 단계가 아니다. 경로는 `dot_config/fish` 같은 Source 이름이 아니라 `~/.config/fish` 같은 **Destination 경로**이며, 여러 경로를 함께 지정할 수 있다. `chezmoi diff`에도 같은 대상을 지정해 미리 비교한다.
+
+`--exclude=scripts`는 관리 파일을 배치하되 Script 실행을 생략한다. 패키지 설치·빌드가 `run_*`에 들어 있다면 그것도 실행되지 않으므로, 새 컴퓨터의 전체 설치를 이 옵션으로 대신하지 않는다.
 
 **파일 적용과 Script 실행은 다르다.** 관리 파일은 Target 상태로 배포되고, Script는 적용 과정에서 명령을 수행한다.
 
@@ -114,4 +120,6 @@ Secret Store : 렌더링 시 필요한 비밀값 제공
 
 개인키·Secret Store 인증 정보는 저장소 밖에서 보호하고, 복호화된 Destination·실행 로그도 별도로 관리한다. `exact_`·`destroy`처럼 삭제가 발생할 수 있는 기능은 반드시 대상과 미리보기를 확인한다.
 
-공식 명세: [chezmoi User Guide](https://www.chezmoi.io/user-guide/) · [Reference](https://www.chezmoi.io/reference/)
+공식 명세: [chezmoi User Guide](https://www.chezmoi.io/user-guide/) · [Reference](https://www.chezmoi.io/reference/) · [apply 대상·옵션](https://www.chezmoi.io/reference/commands/apply/)
+
+관련 읽을거리: [블로그 — chezmoi 소스 표현과 apply 흐름](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/shell/2026-07-08-chezmoi-usage-source-apply.md). 이 문서는 명령·범위를, 글은 상태 변환의 이유를 설명한다.

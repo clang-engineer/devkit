@@ -8,7 +8,7 @@
 로컬                                           원격 Linux
 ~/.config/xxh/config.xxhc → xxh 옵션 선택
                               │
-~/.xxh/shells · plugins ───────┤
+~/.xxh/.xxh/{shells,plugins} ─┤
   소스 설치·빌드               └─ SSH로 전송 ──→ 계정 HOME 아래 .xxh
                                                        │
 ~/.ssh/config ── 접속·인증 ─────────────────────→ entrypoint 실행
@@ -25,6 +25,8 @@
 **패키지 설치는 로컬 상태**, **배포는 원격 상태**를 바꾼다. 첫 접속에는 다운로드·빌드·전송이 필요하고, 다음 접속은 배포한 환경을 재사용한다. 로컬 dotfiles 전체가 자동 복사되는 것은 아니다.
 
 공식 README의 기본 원격 대상은 **Linux x86_64**다. ARM은 셸별 지원·릴리스 산출물을 확인한다. macOS 클라이언트에서 사용한다고 macOS 바이너리를 Linux로 복사할 수 있는 것은 아니다. 특히 `xxh-shell-bash`는 Bash를 번들하지 않고 **원격에 설치된 Bash**를 사용한다.
+
+Fish는 로컬 버전이 그대로 전송되는 것이 아니다. 확인한 upstream [Fish 빌드 스크립트](https://github.com/xxh/xxh-shell-fish/blob/master/build.sh)는 **Fish 3.4.1 / Linux x86_64** 산출물을 고정해서 내려받는다. 로컬 Fish 4.x의 문법·키 이름·플러그인을 그대로 쓸 수 있다고 가정하지 말고, 사용할 패키지의 빌드 스크립트와 실제 원격 버전을 확인한다.
 
 ## 1. 설치·접속 — SSH 옵션은 `-`, xxh 옵션은 `+`
 
@@ -58,6 +60,16 @@ xxh myhost +e EDITOR=vim +v                        # 환경변수 전달·진행
 | `+q` | 조용한 출력 |
 
 `-i`는 **SSH 개인키**, `+i`는 **원격 설치 승인**, `+I`는 **로컬 패키지 설치**다. xxh가 지원하는 SSH 인자는 `xxh --help`에서 확인한다. 모든 `ssh` 옵션을 그대로 받는다고 가정하거나 `ssh`를 alias로 일괄 치환하지 않는다.
+
+### 비밀번호 인증에서 `sshpass`를 요구할 때
+
+일반 `ssh`는 접속되는데 xxh가 `Install sshpass to using password`로 종료한다면, xxh의 비밀번호 자동 전달에 필요한 **로컬** 의존성을 설치한다. 아래는 Homebrew를 쓰는 클라이언트의 설치 명령이며, 서버에 실행하지 않는다.
+
+```sh
+brew install sshpass
+```
+
+[Homebrew sshpass](https://formulae.brew.sh/formula/sshpass)는 비밀번호 인증용 보조 도구다. 장기적으로는 SSH 키 인증을 권장하며, 키 인증에는 `sshpass`가 필요 없다. 비밀번호를 공개 설정이나 명령 예제에 넣지 않는다.
 
 ## 2. 패키지 — 셸과 플러그인을 로컬에서 준비
 
@@ -103,9 +115,36 @@ hosts:
 
   "lab-.*":
     +s: fish
+    +I:
+      - xxh-shell-fish
+      - xxh-plugin-fish-userconfig
 ```
 
 `hosts`는 SSH 서버를 등록하는 목록이 아니라 **xxh 인자를 추가할 매칭 규칙**이다. SSH 주소·인증은 `~/.ssh/config`, 셸·플러그인·격리 경로는 `config.xxhc`로 나눈다. 비밀번호·토큰은 설정이나 `+e`에 저장하지 않는다. 공개 플러그인으로 개인 설정을 옮기기 전에도 비밀정보를 제거한다.
+
+명령줄의 `+s fish`는 설정의 Bash 기본값을 이번 접속에서 덮어쓴다. `+I`를 설정에 선언했다면 매번 수동 설치할 필요는 없지만, 이미 설치한 패키지를 다시 빌드하는 옵션은 아니다.
+
+### Fish userconfig — 설정 반영과 원격 갱신
+
+[Fish userconfig 플러그인](https://github.com/xxh/xxh-plugin-fish-userconfig)은 로컬의 `~/.xxh/.xxh/config/xxh-plugin-fish-userconfig/fish/`를 빌드에 묶고, 원격 xxh 세션의 `$XDG_CONFIG_HOME/fish/`에 복사한다. 가져갈 `config.fish`, `functions/`, `completions/`, `conf.d/` 등을 이 준비 디렉터리에 선별해서 둔다. 플러그인이 비밀정보를 걸러 주지는 않으므로 secrets·`fish_variables`·히스토리는 넣지 않는다.
+
+| 가져갈 기능 | 설정 외에 준비할 것 |
+|---|---|
+| fzf 파일 검색·미리보기 | 원격 fzf와 설정에서 호출하는 fd·bat 등 |
+| Atuin 이력 검색 | 원격 Atuin과 `atuin init fish \| source` 초기화 |
+| 사용자 Ctrl+F 같은 바인딩 | 대상 Fish 함수·스크립트와 그 실행 의존성; Fish 기본 키와 구분 |
+
+플러그인은 fzf·Atuin 같은 외부 도구를 자동으로 내려받지 않는다. 동봉할 스크립트·Linux 실행 파일은 별도로 선택하고 실행 권한·PATH를 준비한다. Bash 스크립트에는 원격 Bash도 필요하다. 로컬에서 Linux용 파일을 렌더링한다면 클라이언트 OS가 아니라 **대상 Linux** 기준으로 분기해 macOS 경로·클립보드 명령을 섞지 않는다.
+
+이미 준비·배포한 설정을 갱신할 때는 **로컬 준비 파일 → 로컬 빌드 → 원격 패키지**를 각각 반영한다.
+
+```sh
+chezmoi apply                             # 준비 파일을 chezmoi로 관리하는 경우에만
+xxh +RI xxh-plugin-fish-userconfig        # 로컬 준비 파일로 플러그인 재빌드
+xxh myhost +s fish +if                    # 원격 패키지 재배포·접속
+```
+
+`chezmoi apply` 자체는 xxh 빌드 캐시나 원격 호스트를 갱신하지 않는다. Fish userconfig 플러그인은 **Fish가 시작 설정을 읽은 뒤** 파일을 복사하므로, 최초 배포·갱신 후에는 접속한 셸에서 `exit`하고 로컬에서 `xxh myhost +s fish`로 다시 접속해 시작 설정을 읽게 한다. `+if`는 HOME 전체를 지우는 `+iff`와 구분한다.
 
 ## 4. 원격 상태 — 배포 경로·HOME·삭제 범위
 
@@ -152,6 +191,7 @@ hosts:
 | 패키지 관리 | [xxh](https://github.com/xxh/xxh#installing-xxh-packages) | `+I`·`+L`·`+RI`·`+R` 내장 관리; 별도 관리자 불필요 |
 | 셸 entrypoint | [Bash](https://github.com/xxh/xxh-shell-bash), [Fish](https://github.com/xxh/xxh-shell-fish), [Zsh](https://github.com/xxh/xxh-shell-zsh) | 원격 셸 실행·플러그인 로드 |
 | 셸 프레임워크 연동 | [Oh My Bash](https://github.com/xxh/xxh-plugin-bash-ohmybash), [Oh My Zsh](https://github.com/xxh/xxh-plugin-zsh-ohmyzsh), [Fisher](https://github.com/xxh/xxh-plugin-fish-fisher) | 기존 프레임워크·플러그인 관리자를 xxh 셸에 연결 |
+| Fish 설정 전송 | [userconfig](https://github.com/xxh/xxh-plugin-fish-userconfig) | 승인한 Fish 설정 트리를 빌드·전송; 실행 파일 자동 설치와는 별개 |
 | 공통 prerun | [core](https://github.com/xxh/xxh-plugin-prerun-core), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles) | 셸 시작 전 도구·설정 준비; core는 xxh-sudo·xxh-tmux 등 제공 |
 | 제작 템플릿 | [shell-example](https://github.com/xxh/xxh-shell-example), [prerun cookiecutter](https://github.com/xxh/cookiecutter-xxh-plugin-prerun) | 개인 셸 entrypoint·공통 플러그인을 만드는 출발점 |
 
