@@ -70,6 +70,7 @@
 | 파일 | 설명 |
 |------|------|
 | [ssh.md](ssh.md) | ssh-agent/ssh-add, ~/.ssh/config, scp/rsync |
+| [xxh.md](xxh.md) | xxh — SSH 위의 셸·플러그인 배포·HOME 격리·로컬/원격 상태 관리 |
 | [systemd.md](systemd.md) | systemd 서비스/타이머 관리 + journalctl 로그 |
 
 ## macOS

@@ -2,7 +2,7 @@
 
 Curated dev cheatsheets and templates I keep handy while working.
 
-**31 tool cheatsheets + 2 guides** · **6 templates** — generic,
+**37 tool cheatsheets + 4 guides** · **6 templates** — generic,
 reusable references and starting points, not machine- or project-specific config.
 
 ## Reference catalog

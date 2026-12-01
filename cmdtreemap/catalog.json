@@ -3334,6 +3334,11 @@
           "tldr": "ssh"
         },
         {
+          "name": "xxh",
+          "description": "SSH 접속 위에 셸·플러그인 환경을 준비·배포하는 도구. SSH 인증과 원격 로그인 설정은 유지한다",
+          "url": "https://github.com/xxh/xxh"
+        },
+        {
           "name": "mosh",
           "description": "불안정한 네트워크에서도 끊김에 강한 원격 터미널 도구",
           "tldr": "mosh"

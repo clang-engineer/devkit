@@ -3305,6 +3305,11 @@
             "tldr": "ssh"
           },
           {
+            "name": "xxh",
+            "description": "SSH 접속 위에 셸·플러그인 환경을 준비·배포하는 도구. SSH 인증과 원격 로그인 설정은 유지한다",
+            "url": "https://github.com/xxh/xxh"
+          },
+          {
             "name": "mosh",
             "description": "불안정한 네트워크에서도 끊김에 강한 원격 터미널 도구",
             "tldr": "mosh"
@@ -5227,6 +5232,26 @@
               "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/ssh.md"
             },
             "file": "ssh.md"
+          },
+          {
+            "slug": "xxh",
+            "name": "xxh",
+            "desc": "SSH 위의 셸·플러그인 배포, HOME 격리와 로컬·원격 상태 관리.",
+            "official": [
+              {
+                "label": "xxh repository",
+                "url": "https://github.com/xxh/xxh"
+              },
+              {
+                "label": "xxh Wiki",
+                "url": "https://github.com/xxh/xxh/wiki"
+              }
+            ],
+            "custom": {
+              "label": "xxh — 셸·플러그인 배포와 HOME 격리",
+              "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/xxh.md"
+            },
+            "file": "xxh.md"
           },
           {
             "slug": "systemd",
