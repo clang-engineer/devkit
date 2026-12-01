@@ -2,6 +2,8 @@
 
 > SSH 접속 위에 셸·플러그인 환경을 준비해 원격에서 실행한다. SSH 인증은 그대로 쓰고, 로그인 셸이나 시스템 설정은 바꾸지 않는다.
 
+**설계 원칙**: Portable(대상 OS용 환경을 패키징), Hermetic(별도 HOME·XDG 사용), Careful(전송할 설정을 명시적으로 선택). 시스템 설치나 root 권한 없이 사용할 수 있지만, 원격 계정의 권한과 서버 정책은 그대로 적용된다.
+
 ## 작동 모델 — 로컬 패키지 → 원격 환경 → 셸
 
 ```text
@@ -35,6 +37,7 @@ Fish는 로컬 버전이 그대로 전송되는 것이 아니다. 확인한 upst
 ```sh
 brew install xxh          # Homebrew
 # 또는: pipx install xxh-xxh
+# 또는: x install xxh-xxh   # x-cmd가 설치된 클라이언트
 ```
 
 ```text
@@ -71,6 +74,19 @@ brew install sshpass
 
 [Homebrew sshpass](https://formulae.brew.sh/formula/sshpass)는 비밀번호 인증용 보조 도구다. 장기적으로는 SSH 키 인증을 권장하며, 키 인증에는 `sshpass`가 필요 없다. 비밀번호를 공개 설정이나 명령 예제에 넣지 않는다.
 
+### 지원 셸
+
+공식 README의 지원 상태 기준이며, 최신 셸 버전이나 모든 CPU 지원을 보장하는 것은 아니다.
+
+| 셸 | 상태 | 대표 확장 | Seamless |
+|---|---|---|---|
+| Bash | stable | Oh My Bash | `xxh.bash` |
+| Zsh | stable | Oh My Zsh, p10k | `xxh.zsh` |
+| Fish | stable | Fisher, userconfig | 미구현 |
+| Xonsh | stable | Python 기반 셸 | `xxh.xsh` |
+| osquery | beta | SQL 기반 시스템 조회 | — |
+| Fish AppImage, Elvish | alpha | 실험적 지원 | — |
+
 ## 2. 패키지 — 셸과 플러그인을 로컬에서 준비
 
 ```sh
@@ -96,6 +112,13 @@ xxh +I xxh-shell-NAME+path+/absolute/path/to/xxh-shell-NAME
 ```
 
 `+RI`는 **로컬 소스 갱신**이지 기존 원격 배포 갱신이 아니다. 원격에도 반영하려면 다음 연결에서 `+if`로 재배포한다.
+
+GitHub 브랜치나 일반 Git 저장소도 소스로 지정할 수 있다. 예시는 실제 저장소와 브랜치로 바꾼다.
+
+```text
+xxh +I https://github.com/OWNER/xxh-shell-NAME/tree/BRANCH
+xxh +I xxh-shell-NAME+git+https://github.com/OWNER/REPO.git
+```
 
 ## 3. 설정 — 반복할 옵션을 호스트별로 저장
 
@@ -181,6 +204,17 @@ xxh myhost +s fish +if                    # 원격 패키지 재배포·접속
 | SSH 없이 현재 호스트에서 환경 구성 | `xxh local +s fish` — **실험 기능**, 빌드에 필요한 도구가 현재 호스트에 있어야 함 |
 | SSH 대신 다른 연결 명령 | `xxh myhost +c et` — Eternal Terminal 등 해당 전송 방식의 전제 조건 필요 |
 
+### Seamless Mode
+
+지원 셸의 sourcing 스크립트를 사용해 현재 셸의 지원 설정을 원격 환경에 전달하는 방식이다. 일반 SSH 명령 전체를 자동으로 대체하는 기능은 아니다. 전송되는 설정 범위를 먼저 검토한다.
+
+```sh
+# 로컬 Zsh에서 실행 (xxh.zsh 스크립트 준비 필요)
+source xxh.zsh myhost +I xxh-plugin-zsh-ohmyzsh
+```
+
+Fish는 공식 지원표에서 아직 미구현이므로 일반 xxh 접속과 userconfig를 사용한다.
+
 문제는 단계별로 나눈다.
 
 - **접속·인증 실패**: 먼저 `ssh myhost`로 SSH 경로를 분리해 확인한다. 키·agent·ProxyJump는 [SSH 치트시트](ssh.md)를 참고한다.
@@ -197,10 +231,21 @@ xxh myhost +s fish +if                    # 원격 패키지 재배포·접속
 | 셸 프레임워크 연동 | [Oh My Bash](https://github.com/xxh/xxh-plugin-bash-ohmybash), [Oh My Zsh](https://github.com/xxh/xxh-plugin-zsh-ohmyzsh), [Fisher](https://github.com/xxh/xxh-plugin-fish-fisher) | 기존 프레임워크·플러그인 관리자를 xxh 셸에 연결 |
 | Fish 설정 전송 | [userconfig](https://github.com/xxh/xxh-plugin-fish-userconfig) | 승인한 Fish 설정 트리를 빌드·전송; 실행 파일 자동 설치와는 별개 |
 | 공통 prerun | [core](https://github.com/xxh/xxh-plugin-prerun-core), [dotfiles](https://github.com/xxh/xxh-plugin-prerun-dotfiles) | 셸 시작 전 도구·설정 준비; core는 xxh-sudo·xxh-tmux 등 제공 |
+| 공통 도구 | [Starship](https://github.com/xxh/xxh-plugin-prerun-starship), [zoxide](https://github.com/xxh/xxh-plugin-prerun-zoxide), [Python](https://github.com/xxh/xxh-plugin-prerun-python) | 프롬프트·디렉터리 탐색·Python 런타임 준비; 실제 지원 버전과 빌드 요구사항 확인 |
 | 제작 템플릿 | [shell-example](https://github.com/xxh/xxh-shell-example), [prerun cookiecutter](https://github.com/xxh/cookiecutter-xxh-plugin-prerun) | 개인 셸 entrypoint·공통 플러그인을 만드는 출발점 |
+
+### 공통 prerun 사용 예시
+
+```sh
+xxh +I xxh-plugin-prerun-starship +I xxh-plugin-prerun-zoxide
+xxh myhost +s fish +if
+```
+
+기존 배포를 갱신하는 예시다. 도구가 제공되더라도 셸별 초기화와 PATH를 확인한다. 직접 동봉한 바이너리나 기존 프롬프트와 중복되지 않도록 선택한다. 플러그인은 원격에서 계정 권한으로 실행되는 코드이므로 소스·다운로드 산출물·서버 정책을 검토한 뒤 사용한다.
 
 ## 참고
 
+- [x-cmd 한국어 소개 — 설치·설계·활용 사례](https://www.x-cmd.com/ko/install/xxh-xxh/)
 - [공식 README — 설치·지원 셸·사용법](https://github.com/xxh/xxh)
 - [공식 Wiki — 설정 파일](https://github.com/xxh/xxh/wiki#config-file)
 - [공식 Wiki — HOME·XDG 격리](https://github.com/xxh/xxh/wiki#how-to-set-homeuser-as-home-on-host)
