@@ -252,4 +252,28 @@ Tabpage (Window 배치 묶음)
 
 Vim의 모든 명령이 Operator 문법을 따르는 것은 아니다. `:...`는 Ex 명령, `z...`는 폴드·스크롤 등의 명령 계열, `Ctrl-w ...`는 Window 조작 접두어다. **공통 규칙으로 유추할 수 있는 명령과 개별적으로 알아야 하는 명령을 구분**한다.
 
+### 명령줄 공백과 상태줄
+
+하단에서 파일명이 잠깐 보였다 사라진 뒤에도 남는 빈 줄은 **명령·메시지 영역**일 수 있다. 상태줄과 제어 옵션이 다르다.
+
+| 영역 | 제어 옵션 | 역할 |
+|---|---|---|
+| 명령·메시지 줄 | `cmdheight` | `:` 명령, 검색 입력, 파일 열기·저장 메시지 |
+| 상태줄 | `laststatus`, `statusline` | 창·버퍼의 파일명, 위치 등 상태 정보 |
+
+```vim
+:verbose set cmdheight? laststatus?
+:messages
+```
+
+**2026-12-01 확인:** Vim 9.1.0754는 `set cmdheight=0`을 `E487: Argument must be positive`로 거부한다. Vim에도 이 기능이 구현됐지만, **2022-08-31 패치 9.0.0340에서 문제가 많다는 이유로 철회**됐다. 원천적으로 구현 불가능한 기능이 아니라 현재 표준 Vim에 남아 있지 않은 기능이다.
+
+[Neovim의 `cmdheight=0`](https://neovim.io/doc/user/options.html#'cmdheight')은 사용하지 않을 때 명령줄을 숨긴다. [LazyVim](lazyvim.md)은 Neovim용 설정이며, [Noice를 통한 명령줄·메시지 UI 교체](https://www.lazyvim.org/plugins/ui#noicenvim)를 제공한다. Vim 플러그인만 추가하면 동일해진다고 가정하지 않는다.
+
+`laststatus=0`으로 상태줄을 없애거나 메시지 표시를 줄이는 것은 **명령줄 공간 자체를 숨기는 것과 다르다**. `rulerformat`으로 명령줄에 파일·위치 정보를 표시하는 방식도 그 공간의 재사용이지 제거가 아니다.
+
+근거: [Vim 철회 커밋](https://github.com/vim/vim/commit/a2a8973e51a0052bb52e43a2b22e7ecdecc32003) · [구현자의 설명](https://zenn.dev/shougo/articles/set-cmdheight-0).
+메시지 UI와 hit-enter의 확장 구조는 [Neovim Runtime·API 글](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/neovim/2026-06-19-neovim-runtime-api-events-processes.md)을 참고한다.
+
+
 공식 문서: [Vim User Manual](https://vimhelp.org/usr_toc.txt.html) · [Vim Reference](https://vimhelp.org/)

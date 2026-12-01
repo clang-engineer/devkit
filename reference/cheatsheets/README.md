@@ -32,7 +32,7 @@
 
 | 파일 | 설명 |
 |------|------|
-| [vim.md](vim.md) | Vim Operator·Motion·Text Object 조합 문법 |
+| [vim.md](vim.md) | Vim Operator·Motion·Text Object 조합 문법과 화면·명령줄 영역 구분 |
 | [lazyvim.md](lazyvim.md) | LazyVim Leader 그룹·키맵 문법 |
 | [lazygit.md](lazygit.md) | LazyGit 패널별 키의 의미 |
 | [tmux.md](tmux.md) | tmux 대상 계층·명령 문법·세션 유지 |
