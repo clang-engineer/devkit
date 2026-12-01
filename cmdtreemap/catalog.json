@@ -3336,7 +3336,17 @@
         {
           "name": "xxh",
           "description": "SSH 접속 위에 셸·플러그인 환경을 준비·배포하는 도구. SSH 인증과 원격 로그인 설정은 유지한다",
-          "url": "https://github.com/xxh/xxh"
+          "url": "https://github.com/xxh/xxh",
+          "links": [
+            {
+              "label": "xxh Wiki · 설정 및 플러그인",
+              "url": "https://github.com/xxh/xxh/wiki"
+            },
+            {
+              "label": "x-cmd · 한국어 소개",
+              "url": "https://www.x-cmd.com/ko/install/xxh-xxh/"
+            }
+          ]
         },
         {
           "name": "mosh",
@@ -3409,6 +3419,378 @@
           "install": "brew install mosh",
           "tldr": "mosh",
           "url": "https://mosh.org"
+        }
+      ]
+    },
+    {
+      "id": "remote-shell-environments",
+      "name": "Remote Shell Environments",
+      "domain": "domain:operations",
+      "aliases": [],
+      "why": "SSH 접속과 원격 셸 환경 배포를 구분하고, 셸 및 확장 패키지를 탐색한다.",
+      "commands": [
+        {
+          "name": "ssh",
+          "description": "원격 시스템에 암호화된 셸 접속을 제공하는 기본 도구",
+          "tldr": "ssh",
+          "tags": [
+            "base"
+          ],
+          "section": "원격 셸 도구"
+        },
+        {
+          "name": "xxh",
+          "description": "SSH 접속 위에 셸·플러그인 환경을 준비·배포하는 도구. SSH 인증과 원격 로그인 설정은 유지한다",
+          "url": "https://github.com/xxh/xxh",
+          "links": [
+            {
+              "label": "xxh Wiki · 설정 및 플러그인",
+              "url": "https://github.com/xxh/xxh/wiki"
+            },
+            {
+              "label": "x-cmd · 한국어 소개",
+              "url": "https://www.x-cmd.com/ko/install/xxh-xxh/"
+            }
+          ],
+          "tags": [
+            "base"
+          ],
+          "section": "원격 셸 도구"
+        },
+        {
+          "name": "kyrat",
+          "description": "SSH 접속 시 로컬 설정 파일을 원격으로 전달한다.",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/fsquillace/kyrat"
+            }
+          ],
+          "tags": [
+            "base"
+          ],
+          "section": "원격 셸 도구"
+        },
+        {
+          "name": "xxh-shell-bash",
+          "description": "bash 원격 실행용 entrypoint 및 환경 패키지",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-shell-bash"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "shells"
+          ],
+          "section": "xxh 셸"
+        },
+        {
+          "name": "xxh-shell-fish",
+          "description": "fish 원격 실행용 entrypoint 및 환경 패키지",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-shell-fish"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "shells"
+          ],
+          "section": "xxh 셸"
+        },
+        {
+          "name": "xxh-shell-zsh",
+          "description": "zsh 원격 실행용 entrypoint 및 환경 패키지",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-shell-zsh"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "shells"
+          ],
+          "section": "xxh 셸"
+        },
+        {
+          "name": "xxh-shell-xonsh",
+          "description": "xonsh 원격 실행용 entrypoint 및 환경 패키지",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-shell-xonsh"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "shells"
+          ],
+          "section": "xxh 셸"
+        },
+        {
+          "name": "xxh-shell-osquery",
+          "description": "osquery 원격 실행용 entrypoint 및 환경 패키지",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-shell-osquery"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "shells"
+          ],
+          "section": "xxh 셸"
+        },
+        {
+          "name": "xxh-plugin-fish-userconfig",
+          "description": "선별한 Fish 설정을 원격 환경에 배포",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-fish-userconfig"
+            }
+          ],
+          "hosts": [
+            "xxh-shell-fish"
+          ],
+          "tags": [
+            "plugins"
+          ],
+          "section": "셸 전용 플러그인"
+        },
+        {
+          "name": "xxh-plugin-fish-fisher",
+          "description": "Fish 플러그인 관리자 연동",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-fish-fisher"
+            }
+          ],
+          "hosts": [
+            "xxh-shell-fish"
+          ],
+          "tags": [
+            "plugins"
+          ],
+          "section": "셸 전용 플러그인"
+        },
+        {
+          "name": "xxh-plugin-zsh-ohmyzsh",
+          "description": "Oh My Zsh 연동",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-zsh-ohmyzsh"
+            }
+          ],
+          "hosts": [
+            "xxh-shell-zsh"
+          ],
+          "tags": [
+            "plugins"
+          ],
+          "section": "셸 전용 플러그인"
+        },
+        {
+          "name": "xxh-plugin-bash-ohmybash",
+          "description": "Oh My Bash 연동",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-bash-ohmybash"
+            }
+          ],
+          "hosts": [
+            "xxh-shell-bash"
+          ],
+          "tags": [
+            "plugins"
+          ],
+          "section": "셸 전용 플러그인"
+        },
+        {
+          "name": "xxh-plugin-prerun-core",
+          "description": "셸 시작 전 공통 보조 기능 준비",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-prerun-core"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "prerun"
+          ],
+          "section": "공통 prerun 플러그인"
+        },
+        {
+          "name": "xxh-plugin-prerun-dotfiles",
+          "description": "셸 시작 전 dotfiles 준비",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-prerun-dotfiles"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "prerun"
+          ],
+          "section": "공통 prerun 플러그인"
+        },
+        {
+          "name": "xxh-plugin-prerun-starship",
+          "description": "원격 프롬프트 도구 준비",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-prerun-starship"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "prerun"
+          ],
+          "section": "공통 prerun 플러그인"
+        },
+        {
+          "name": "xxh-plugin-prerun-zoxide",
+          "description": "원격 디렉터리 탐색 도구 준비",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-prerun-zoxide"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "prerun"
+          ],
+          "section": "공통 prerun 플러그인"
+        },
+        {
+          "name": "xxh-plugin-prerun-python",
+          "description": "원격 Python 환경 준비",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-plugin-prerun-python"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "prerun"
+          ],
+          "section": "공통 prerun 플러그인"
+        },
+        {
+          "name": "xxh-shell-example",
+          "description": "셸 entrypoint 제작 예시",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/xxh-shell-example"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "templates"
+          ],
+          "section": "개발 템플릿"
+        },
+        {
+          "name": "cookiecutter-xxh-plugin-prerun",
+          "description": "공통 prerun 플러그인 제작 템플릿",
+          "official": [
+            {
+              "label": "공식 저장소",
+              "url": "https://github.com/xxh/cookiecutter-xxh-plugin-prerun"
+            }
+          ],
+          "hosts": [
+            "xxh"
+          ],
+          "tags": [
+            "templates"
+          ],
+          "section": "개발 템플릿"
+        }
+      ],
+      "relations": [
+        {
+          "from": "ssh",
+          "to": "xxh",
+          "relation": "wrapper",
+          "group": "remote-shell",
+          "solution": "SSH 위에 셸 및 플러그인 배포를 추가한다.",
+          "boundary": "SSH 인증과 원격 계정 권한은 그대로 유지한다."
+        }
+      ],
+      "tags": [
+        {
+          "id": "base",
+          "name": "원격 셸 도구",
+          "aliases": []
+        },
+        {
+          "id": "shells",
+          "name": "xxh 셸",
+          "aliases": []
+        },
+        {
+          "id": "plugins",
+          "name": "셸 전용 플러그인",
+          "aliases": []
+        },
+        {
+          "id": "prerun",
+          "name": "공통 prerun 플러그인",
+          "aliases": []
+        },
+        {
+          "id": "templates",
+          "name": "개발 템플릿",
+          "aliases": []
+        }
+      ],
+      "discovery_links": [
+        {
+          "label": "GitHub · xxh 패키지",
+          "provider": "github",
+          "query": "org:xxh",
+          "url": "https://github.com/orgs/xxh/repositories"
+        },
+        {
+          "label": "Radar · 분야별 랭킹",
+          "url": "https://clang-engineer.github.io/radar/"
         }
       ]
     },
