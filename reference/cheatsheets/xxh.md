@@ -244,7 +244,7 @@ printenv SERVER_ROLE
 
 구현 근거: [xxh 설정 인자 파싱 코드](https://github.com/xxh/xxh/blob/master/xxh/xxh_xxh/xxh.py), [Fish entrypoint](https://github.com/xxh/xxh-shell-fish/blob/master/entrypoint.sh).
 
-### Fish userconfig — 설정·바이너리 배포
+### 공통 Prerun과 Fish userconfig — 독립 패키지
 
 #### 바이너리를 준비하는 세 가지 방법
 
@@ -262,14 +262,14 @@ Shell plugin에도 바이너리를 동봉할 수 있다. Prerun은 여러 셸이
 
 ```text
 chezmoi/
-├── dot_config/xxh/config.xxhc.tmpl  셸·플러그인 선언
+├── dot_config/xxh/config.xxhc       셸·플러그인 선언
 └── dot_xxh/dot_xxh/config/
     ├── xxh-plugin-prerun-tools/
     │   ├── .chezmoiexternal.toml    바이너리 URL·SHA256
-    │   ├── executable_build.sh    공통 bin/vim 패키징
-    │   ├── prerun.sh              원격 PATH·VIMINIT
+    │   ├── executable_build.sh.tmpl  공통 bin/vim 패키징
+    │   ├── prerun.sh                 원격 PATH·VIMINIT
     │   ├── exact_bin/
-    │   └── exact_vim/
+    │   └── autoload/                 공통 vim-plug 명세 재사용
     └── xxh-plugin-fish-userconfig/fish/
         ├── config.fish.tmpl
         ├── functions/
@@ -283,12 +283,30 @@ hosts:
     +I:
       - xxh-shell-fish
       - xxh-plugin-fish-userconfig
-      - xxh-plugin-prerun-tools+path+/home/example/.xxh/.xxh/config/xxh-plugin-prerun-tools
+      - "xxh-plugin-prerun-tools+path+~/.xxh/.xxh/config/xxh-plugin-prerun-tools"
 ```
 
-마지막 경로는 렌더링된 예시다. chezmoi 템플릿은 실제 로컬 HOME을 사용한다. upstream xxh의 로컬 소스 복사 구현은 경로의 공백을 안전하게 처리하지 못하므로 공백 없는 경로를 사용한다.
+현재 설정은 정적 YAML이며 xxh가 로컬 소스의 `~`를 확장한다. upstream xxh의 로컬 소스 복사 구현은 경로의 공백을 안전하게 처리하지 못하므로 공백 없는 경로를 사용한다.
 
-공통 Prerun은 Linux x86_64용 fzf, rg, fd, bat, jq, zoxide, Starship, Lazygit와 rg.fzf 스크립트, Vim 설정을 제공한다. Vim 실행 파일은 원격 설치본을 사용한다. Vim 프로파일은 패키지 재배포 시에도 설치한 플러그인을 유지할 수 있도록 원격 `$XXH_HOME/.local/share/xxh-tools/vim/`에 배치한다. 기존 Fish 하위의 원격 Vim 데이터는 자동 이관하지 않는다.
+공통 Prerun은 Linux x86_64용 fzf, rg, fd, bat, jq, zoxide, Starship, Lazygit와 rg.fzf 스크립트, Vim 설정을 제공한다. Vim 실행 파일은 원격 설치본을 사용한다. build.sh는 저장소 루트의 vim/을 직접 복사하고 vim-plug, 원격 대시보드 및 현재 Tinty 테마(있는 경우)를 포함한다. 별도 Vim staging은 없다.
+
+```text
+chezmoi apply → 공통 도구와 Fish 설정 준비
+xxh +I 또는 +RI
+  ├── shell-fish/build.sh → Fish Portable
+  ├── prerun-tools/build.sh → build/bin, build/vim, prerun.sh
+  └── fish-userconfig/build.sh → build/fish, pluginrc.fish
+                           ↓
+                    xxh 원격 전송
+                           ↓
+entrypoint.sh → HOME/XDG → prerun.sh → Fish 시작
+                           ↓
+             xxh-config.fish → pluginrc.fish
+                           ↓
+               XDG_CONFIG_HOME/fish에 복사
+```
+
+두 플러그인은 독립적으로 빌드·전송된다. Prerun은 원격에서 파일을 복사하지 않고 PATH, EDITOR, VISUAL 및 격리 HOME의 VIMINIT을 설정한다. Vim 설정은 배포된 build/vim에서 직접 읽고, 설치된 플러그인과 undo는 각각 ~/.vim/plugged 및 ~/.vim/undo에 보존한다. 이전 ~/.vim 런타임은 패키지 설정과 섞이지 않도록 제외한다. HOME을 재정의하거나 ~/.vim이 심볼릭 링크인 경우 패키지 Vim 설정을 강제하지 않는다. 과거 설정이나 데이터를 삭제·자동 이관하지 않는다.
 
 | external type | 용도 |
 |---|---|
