@@ -258,7 +258,23 @@ Shell plugin에도 바이너리를 동봉할 수 있다. Prerun은 여러 셸이
 
 #### 실제 chezmoi 연동 예시
 
-[dotfiles](https://github.com/clang-engineer/dotfiles)는 Fish와 fish-userconfig 두 패키지만 선언하고, 외부 CLI 도구는 chezmoi externals로 준비한다.
+[dotfiles](https://github.com/clang-engineer/dotfiles)는 Fish 셸과 공식 fish-userconfig, 로컬 공통 Prerun을 선언한다. 바이너리 다운로드·체크섬 검증은 chezmoi externals가 담당한다.
+
+```text
+chezmoi/
+├── dot_config/xxh/config.xxhc.tmpl  셸·플러그인 선언
+└── dot_xxh/dot_xxh/config/
+    ├── xxh-plugin-prerun-tools/
+    │   ├── .chezmoiexternal.toml    바이너리 URL·SHA256
+    │   ├── executable_build.sh    공통 bin/vim 패키징
+    │   ├── prerun.sh              원격 PATH·VIMINIT
+    │   ├── exact_bin/
+    │   └── exact_vim/
+    └── xxh-plugin-fish-userconfig/fish/
+        ├── config.fish.tmpl
+        ├── functions/
+        └── greeting/
+```
 
 ```yaml
 hosts:
@@ -267,45 +283,25 @@ hosts:
     +I:
       - xxh-shell-fish
       - xxh-plugin-fish-userconfig
+      - xxh-plugin-prerun-tools+path+/home/example/.xxh/.xxh/config/xxh-plugin-prerun-tools
 ```
 
-```text
-chezmoi/
-├── .chezmoidata/xxh.yaml            URL·아카이브 경로·SHA256
-├── dot_config/xxh/config.xxhc       xxh 패키지 선언
-└── dot_xxh/dot_xxh/config/
-    └── xxh-plugin-fish-userconfig/fish/
-        └── bin/.chezmoiexternal.toml.tmpl
-                        │
-                        │ chezmoi apply
-                        ▼
-로컬 ~/.xxh/.xxh/config/xxh-plugin-fish-userconfig/fish/bin/
-                        │
-                        │ xxh 빌드·SSH 전송
-                        ▼
-원격 ~/.xxh/.config/fish/bin/
-                        │
-                        └── Fish 설정에서 PATH 등록
-```
+마지막 경로는 렌더링된 예시다. chezmoi 템플릿은 실제 로컬 HOME을 사용한다. upstream xxh의 로컬 소스 복사 구현은 경로의 공백을 안전하게 처리하지 못하므로 공백 없는 경로를 사용한다.
 
-다운로드 위치는 external 명세가 있는 소스 디렉터리의 대상 경로와 항목 이름으로 결정된다. `dot_` 접두사는 실제 점 파일 경로에 매핑된다. xxh는 YAML을 직접 읽지 않는다.
+공통 Prerun은 Linux x86_64용 fzf, rg, fd, bat, jq, zoxide, Starship, Lazygit와 rg.fzf 스크립트, Vim 설정을 제공한다. Vim 실행 파일은 원격 설치본을 사용한다. Vim 프로파일은 패키지 재배포 시에도 설치한 플러그인을 유지할 수 있도록 원격 `$XXH_HOME/.local/share/xxh-tools/vim/`에 배치한다. 기존 Fish 하위의 원격 Vim 데이터는 자동 이관하지 않는다.
 
 | external type | 용도 |
 |---|---|
 | `file` | 단일 파일 (jq 등) |
 | `archive-file` | 아카이브 내부 특정 파일 (fzf, rg 등) |
-| `archive` | 전체 런타임 트리 (Neovim 등) |
-
-현재 dotfiles에서는 Linux x86_64용 fzf, rg, fd, bat, jq, zoxide, Starship, Lazygit를 준비한다. Vim 설정은 동봉하지만 Vim 실행 파일은 원격 설치본에 의존한다. Neovim을 추가한다면 실행 파일뿐 아니라 런타임 전체와 설정 경로를 고려해야 하며, 플러그인은 원격 네트워크가 허용될 때 자체 관리자로 설치할 수 있다.
+| `archive` | 전체 런타임 트리 |
 
 ```sh
-# 현재 dotfiles 기준: xxh 관련 파일만 적용
 chezmoi apply --exclude=scripts ~/.config/xxh ~/.xxh
-ls -la ~/.xxh/.xxh/config/xxh-plugin-fish-userconfig/fish/bin/
 xxh myhost +i
 ```
 
-자세한 구성은 [dotfiles 설치 문서](https://github.com/clang-engineer/dotfiles/blob/main/docs/setup.md#optional-portable-remote-shells-xxh)와 [chezmoi externals 문서](https://www.chezmoi.io/reference/special-files/chezmoiexternal-format/)를 참고한다.
+Bash·Zsh용 개인 플러그인은 아직 구현하지 않았다. 공식 프레임워크 플러그인을 실험하거나 별도 pluginrc를 작성할 수 있다. 자세한 구조는 [공통 Prerun과 셸별 사용자 설정의 책임 분리](https://clang-engineer.github.io/posts/terminal/2026-12-02-xxh-shell-independent-plugin-architecture/)와 [dotfiles 설치 문서](https://github.com/clang-engineer/dotfiles/blob/main/docs/setup.md#optional-portable-remote-shells-xxh)를 참고한다.
 
 #### 설정 선별 및 갱신
 
@@ -317,7 +313,7 @@ xxh myhost +i
 | Atuin 이력 검색 | 원격 Atuin과 `atuin init fish \| source` 초기화 |
 | 사용자 Ctrl+F 같은 바인딩 | 대상 Fish 함수·스크립트와 그 실행 의존성; Fish 기본 키와 구분 |
 
-플러그인은 fzf·Atuin 같은 외부 도구를 자동으로 내려받지 않는다. 동봉할 스크립트·Linux 실행 파일은 별도로 선택하고 실행 권한·PATH를 준비한다. Bash 스크립트에는 원격 Bash도 필요하다. 로컬에서 Linux용 파일을 렌더링한다면 클라이언트 OS가 아니라 **대상 Linux** 기준으로 분기해 macOS 경로·클립보드 명령을 섞지 않는다.
+플러그인은 fzf·Atuin 같은 외부 도구를 자동으로 내려받지 않는다. 현재 구성에서는 공통 Prerun이 실행 파일과 PATH를 제공하고 Fish userconfig는 셸 통합만 담당한다. Bash 스크립트에는 원격 Bash도 필요하다. 로컬에서 Linux용 파일을 렌더링한다면 클라이언트 OS가 아니라 **대상 Linux** 기준으로 분기해 macOS 경로·클립보드 명령을 섞지 않는다.
 
 로컬의 [lazygit](lazygit.md)이나 [LazyVim](lazyvim.md)도 자동으로 따라오지 않는다. lazygit 실행 파일과 Neovim 런타임은 서버 PATH에 있거나 명시적으로 동봉해야 한다. LazyVim은 **Neovim 설정·플러그인 구성**이므로 Neovim 실행 파일만 준비해도 복제되지 않는다. 기본 HOME·XDG 격리에서는 서버 계정의 기존 Neovim·lazygit 설정도 자동으로 읽지 않으므로, **실행 파일의 부재와 설정의 부재**를 구분한다.
 
@@ -325,6 +321,7 @@ xxh myhost +i
 
 ```sh
 chezmoi apply --exclude=scripts ~/.config/xxh ~/.xxh  # 현재 dotfiles 기준
+xxh +RI "xxh-plugin-prerun-tools+path+$HOME/.xxh/.xxh/config/xxh-plugin-prerun-tools"
 xxh +RI xxh-plugin-fish-userconfig        # 로컬 준비 파일로 플러그인 재빌드
 xxh myhost +s fish +if                    # 원격 패키지 재배포·접속
 ```
@@ -406,6 +403,7 @@ xxh myhost +s fish +if
 ## 참고
 
 - [xxh 구조와 배포 흐름](https://clang-engineer.github.io/posts/terminal/2026-12-01-xxh-portable-remote-shell/)
+- [공통 Prerun과 셸별 사용자 설정의 책임 분리](https://clang-engineer.github.io/posts/terminal/2026-12-02-xxh-shell-independent-plugin-architecture/)
 - [로컬 Prerun 플러그인 개발과 등록](https://clang-engineer.github.io/posts/terminal/2026-12-01-xxh-local-plugin-development/)
 - [x-cmd 한국어 소개 — 설치·설계·활용 사례](https://www.x-cmd.com/ko/install/xxh-xxh/)
 - [공식 README — 설치·지원 셸·사용법](https://github.com/xxh/xxh)
