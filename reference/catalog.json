@@ -807,7 +807,7 @@
       {
         "id": "command-history",
         "name": "Command History",
-        "domain": "domain:files",
+        "domain": "domain:terminal",
         "aliases": [
           "map-18"
         ],
@@ -5328,7 +5328,7 @@
       {
         "id": "secret-management",
         "name": "Secret Management",
-        "domain": "domain:development",
+        "domain": "domain:operations",
         "aliases": [
           "purpose:secrets"
         ],
@@ -5462,40 +5462,56 @@
     ],
     "domains": [
       {
+        "id": "domain:terminal",
+        "name": "터미널·셸",
+        "aliases": [
+          "터미널·셸 환경"
+        ]
+      },
+      {
         "id": "domain:files",
         "name": "파일·검색·텍스트"
       },
       {
-        "id": "domain:terminal",
-        "name": "터미널·셸 환경"
+        "id": "domain:editor",
+        "name": "편집기·문서",
+        "aliases": [
+          "코드·문서 편집"
+        ]
       },
       {
-        "id": "domain:editor",
-        "name": "코드·문서 편집"
+        "id": "domain:vcs",
+        "name": "Git·버전 관리",
+        "aliases": [
+          "버전 관리"
+        ]
+      },
+      {
+        "id": "domain:database",
+        "name": "데이터베이스·검색 엔진",
+        "aliases": [
+          "데이터 저장·검색"
+        ]
       },
       {
         "id": "domain:operations",
         "name": "시스템·네트워크 운영"
       },
       {
-        "id": "domain:database",
-        "name": "데이터 저장·검색"
-      },
-      {
-        "id": "domain:vcs",
-        "name": "버전 관리"
-      },
-      {
         "id": "domain:environment",
-        "name": "설정·창·작업 관리"
+        "name": "환경 설정·데스크톱",
+        "aliases": [
+          "설정·창·작업 관리"
+        ]
       },
       {
         "id": "domain:development",
-        "name": "개발·실행·보안",
+        "name": "개발·자동화",
         "aliases": [
           "Development",
           "map-13",
-          "개발 도구"
+          "개발 도구",
+          "개발·실행·보안"
         ]
       }
     ]
