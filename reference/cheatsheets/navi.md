@@ -1,0 +1,200 @@
+# navi — 인터랙티브 치트시트와 명령어 템플릿
+
+> navi는 등록된 작업을 검색하고, 실행 시점에 인자를 채워 셸 명령을 완성하는 CLI 도구다. fzf 또는 skim을 선택 인터페이스로 사용한다.
+
+## 전체 작동 모델 — 작업 선택에서 명령 완성까지
+
+```text
+Cheatsheet sources (.cheat / .cheat.md, tldr, cheat.sh)
+        │ 작업 정의
+        ▼
+Cheat selection (fzf / skim)
+        │ 선택된 명령 템플릿
+        ▼
+Variable resolution ──> 후보 생성 명령 ──> stdout ──> 선택 UI
+        │                    ▲                         │
+        │                    └── 앞서 결정된 인자 ──────┘
+        │ 직접 입력 또는 선택값 가공
+        ▼
+Command rendering
+        ├─ CLI: 실행
+        ├─ --print: stdout
+        └─ Shell / tmux widget: 명령줄 삽입
+```
+
+명령 자체를 자동완성하는 것이 아니라 **작업을 선택한 후 필요한 인자를 결정**한다. 후보 생성 명령은 navi가 실행하고 선택 인터페이스는 fzf 등이 담당한다. 셸 위젯은 완성된 명령을 검토·수정할 수 있게 한다.
+
+## 1. Cheat — 작업과 문법
+
+```sh
+% linux, permission
+
+# Check user information
+id <user>
+
+$ user: getent passwd | cut -d: -f1
+```
+
+| 문법 | 역할 |
+|---|---|
+| `%` | 태그와 컨텍스트 시작 |
+| `#` | 작업 설명 |
+| 일반 행 | 실행할 명령 또는 여러 줄 스니펫 |
+| `<var>` | 채울 변수 (영숫자와 밑줄) |
+| `$ var: command` | 변수 후보 생성 |
+| `@` | 다른 태그 컨텍스트의 변수 재사용 |
+| `;` | 메타 주석 |
+
+`<var>`에 대응하는 후보 정의가 없으면 값을 직접 입력한다. 여러 줄 명령과 Markdown 코드 블록도 사용할 수 있다.
+
+## 2. Variable — 입력과 동적 후보
+
+```sh
+% linux, network
+
+# Find listener by port
+ss -lntp 'sport = :<port>'
+
+% systemd
+
+# Show service logs
+journalctl -u <service> -n <lines>
+
+$ service: systemctl list-units --type=service --all --no-legend --plain | awk '{print $1}'
+$ lines: printf '50\n100\n200\n'
+```
+
+```text
+Show service logs
+  → service 후보 조회 → sshd.service 선택
+  → lines 후보 조회   → 100 선택
+  → journalctl -u sshd.service -n 100
+```
+
+### 인자 간 의존성
+
+```sh
+% filesystem
+
+# Inspect directory
+ls -la "<directory>"
+
+$ root: printf '/etc\n/var\n'
+$ directory: find "<root>" -maxdepth 1 -type d
+```
+
+`<root>`는 후보 생성 명령에서도 참조할 수 있다(암시적 의존성). 명시적 의존성은 먼저 결정된 변수를 `$root` 형태로 참조한다. 자세한 해석 규칙은 공식 문법의 Variable dependency를 참고한다.
+
+### 컨텍스트 재사용
+
+```sh
+% common, users
+
+$ user: getent passwd | cut -d: -f1
+
+% linux, identity
+@ common, users
+
+# Show groups
+id <user>
+```
+
+`@`는 파일 경로 import가 아니라 태그로 다른 컨텍스트를 참조하는 문법이다.
+
+## 3. Selection — 후보 표시·선택·가공
+
+```text
+$ variable: generator --- options
+              │             ├─ fzf: 검색·미리보기·다중 선택
+              │             └─ navi: 열 추출·가공·인자 확장
+              └─ stdout 후보 목록
+```
+
+| 옵션 | 역할 |
+|---|---|
+| `--column N` | 선택 행의 N번째 열 추출 |
+| `--delimiter REGEX` | 열 구분 기준 |
+| `--header-lines N` / `--header TEXT` | 목록 헤더 |
+| `--query TEXT` / `--filter TEXT` | 초기 검색어 / 비대화형 필터 |
+| `--preview CMD` / `--preview-window SPEC` | 현재 후보 미리보기 / 창 배치 |
+| `--multi` | 여러 후보 선택 (Tab) |
+| `--expand` | 각 선택 행을 별도 인자로 확장 |
+| `--map CMD` | 선택값 가공 |
+| `--prevent-extra` | 목록 내 값으로 제한 |
+| `--fzf-overrides ARG` | 임의의 fzf 옵션 전달 |
+
+마지막 네 가지(`--expand`, `--map`, `--prevent-extra`, `--fzf-overrides`)는 공식 문서에서 실험적으로 분류한다.
+
+```sh
+% docker
+
+# Inspect image
+docker image inspect <image_id>
+
+$ image_id: docker images --- --column 3 --header-lines 1 --delimiter '\s\s+'
+
+% filesystem
+
+# Read selected files
+cat <files>
+
+$ files: fd -t f --- --multi --expand --preview 'bat --color=always -- {}'
+```
+
+`<files>`는 navi의 변수이며 `{}`는 fzf의 현재 후보 자리표시자다. `--multi --expand`는 복수 선택을 개별 명령 인자로 전달한다. 위 파일 예제에는 fd와 bat이 필요하다. 복잡한 이벤트·reload·커스텀 키 동작은 [fzf 치트시트](fzf.md)를 참고한다.
+
+## 4. Invocation — 호출과 결과 소비
+
+| 호출 | 역할 |
+|---|---|
+| `navi` | 작업 선택과 실행 |
+| `navi --print` | 완성된 명령 출력 |
+| `navi --query git` | 초기 검색어 |
+| `navi --query "description" --best-match` | 최적 일치 작업 선택 |
+| `navi widget fish\|bash\|zsh` | 셸별 위젯 코드 생성 (셸 이름 하나 지정) |
+
+```fish
+navi widget fish | source
+```
+
+Fish 위젯의 기본 호출 키는 Ctrl-G다. 명령줄에 삽입한 뒤 실행 여부를 결정한다. Bash·Zsh 초기화와 tmux 위젯은 공식 위젯 문서를 참고한다. 로컬 tmux 위젯에서 SSH pane에 명령을 삽입하더라도 후보 조회는 위젯이 실행되는 환경에서 이루어진다는 점에 유의한다.
+
+## 5. Sources · Configuration — 자료와 선택 환경
+
+| 명령 | 역할 |
+|---|---|
+| `navi repo browse` | 추천 치트시트 저장소 탐색 |
+| `navi repo add URL` | 저장소 추가 |
+| `navi --tldr tar` / `navi --cheatsh tar` | 외부 예제 조회 |
+| `navi info cheats-path` / `navi info config-path` | 자료 / 설정 경로 확인 |
+
+자료 경로 우선순위는 `NAVI_PATH` → 설정의 `cheats.paths` → 플랫폼 기본값이다.
+
+```yaml
+cheats:
+  paths:
+    - /path/to/community
+    - /path/to/custom
+finder:
+  command: fzf
+  overrides: --height 80%
+  overrides_var: --height 50%
+shell:
+  command: bash
+  finder_command: bash
+```
+
+`overrides`는 작업 선택, `overrides_var`는 변수 선택에 적용한다. `style`은 navi의 태그·설명·스니펫 열 색상과 너비를 조절한다. 후보 생성 셸과 fzf 내부 셸은 각각 설정할 수 있으며, 삽입된 최종 명령은 대상 셸 문법에 맞아야 한다. 외부 치트시트는 후보 생성 단계에서도 명령을 실행하므로 신뢰할 수 있는 내용을 검토한 뒤 사용한다.
+
+## 생태계 (Ecosystem)
+
+| 유형 | 프로젝트 | 역할 |
+|---|---|---|
+| 커뮤니티 템플릿 | [denisidoro/cheats](https://github.com/denisidoro/cheats) | 공유 치트시트 |
+| 탐색 | [Featured repositories](https://github.com/denisidoro/navi/blob/master/docs/usage/commands/repo/README.md) | 추천 저장소 탐색 |
+| 연동 | [tldr](https://github.com/tldr-pages/tldr), [cheat.sh](https://github.com/chubin/cheat.sh) | 외부 예제 자료 |
+| 선택 엔진 | [fzf](https://github.com/junegunn/fzf), [skim](https://github.com/lotabout/skim) | 대화형 선택 |
+
+navi는 공식 README 기준 유지보수 모드다. 새로운 기능 개발은 계획되어 있지 않다.
+
+공식 문서: [저장소](https://github.com/denisidoro/navi) · [문법](https://github.com/denisidoro/navi/blob/master/docs/cheatsheet/syntax/README.md) · [설정](https://github.com/denisidoro/navi/blob/master/docs/configuration/README.md) · [위젯](https://github.com/denisidoro/navi/blob/master/docs/widgets/README.md) · [공식 데모](https://asciinema.org/a/406461) · `navi --help`

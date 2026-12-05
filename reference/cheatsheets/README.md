@@ -62,6 +62,7 @@
 | [fish.md](fish.md) | Fish 자동 제안·Tab 목록 검색·Shift-Tab fzf 문맥 완성·리스트 문법·설정과 키 바인딩 |
 | [atuin.md](atuin.md) | Atuin 구조화 shell history 검색 |
 | [fzf.md](fzf.md) | fzf 범용 fuzzy finder |
+| [navi.md](navi.md) | navi 작업 템플릿·동적 인자·명령 완성 |
 | [zoxide.md](zoxide.md) | zoxide 방문 기반 디렉터리 점프 |
 | [powershell.md](powershell.md) | PowerShell 객체 파이프라인·Verb-Noun 문법 |
 

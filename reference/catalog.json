@@ -5748,6 +5748,26 @@
             "file": "fzf.md"
           },
           {
+            "slug": "navi",
+            "name": "navi",
+            "desc": "작업 템플릿 검색과 동적 인자 선택·명령 완성.",
+            "official": [
+              {
+                "label": "navi repository",
+                "url": "https://github.com/denisidoro/navi"
+              },
+              {
+                "label": "Cheatsheet syntax",
+                "url": "https://github.com/denisidoro/navi/blob/master/docs/cheatsheet/syntax/README.md"
+              }
+            ],
+            "custom": {
+              "label": "navi — 인터랙티브 치트시트",
+              "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/navi.md"
+            },
+            "file": "navi.md"
+          },
+          {
             "slug": "zoxide",
             "name": "zoxide",
             "desc": "방문 이력을 학습해 디렉터리로 빠르게 점프한다.",
