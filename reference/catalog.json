@@ -325,11 +325,6 @@
             "tldr": "sort"
           },
           {
-            "name": "ssort",
-            "description": "정렬 도구로 등록되어 있으나 프로젝트·기능 확인이 필요한 항목",
-            "tldr": "ssort"
-          },
-          {
             "name": "jq",
             "description": "JSON 데이터를 필터링·변환·조회하는 명령줄 프로세서",
             "tldr": "jq",
@@ -374,6 +369,45 @@
             "name": "delta",
             "description": "Git diff와 diff 출력을 구문 강조와 레이아웃으로 보기 좋게 표시하는 도구",
             "tldr": "delta"
+          },
+          {
+            "name": "yq",
+            "tool_id": "yq",
+            "kind": "cli",
+            "description": "YAML 등 구조화 데이터에 대한 질의 및 변환 CLI. jq의 완전 호환 대체재는 아니다.",
+            "url": "https://github.com/mikefarah/yq",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/mikefarah/yq"
+              }
+            ]
+          },
+          {
+            "name": "Miller",
+            "tool_id": "miller",
+            "kind": "cli",
+            "description": "CSV·TSV·JSON 등 레코드 기반 데이터 필터링과 집계 도구.",
+            "url": "https://github.com/johnkerl/miller",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/johnkerl/miller"
+              }
+            ]
+          },
+          {
+            "name": "qsv",
+            "tool_id": "qsv",
+            "kind": "cli",
+            "description": "CSV 데이터의 검증·변환·분석을 지원하는 명령줄 도구.",
+            "url": "https://github.com/dathere/qsv",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/dathere/qsv"
+              }
+            ]
           }
         ],
         "relations": [
@@ -389,19 +423,6 @@
             "tldr": "goawk",
             "url": "https://github.com/benhoyt/goawk",
             "boundary": "POSIX AWK 프로그램과 CSV·TSV 처리에 사용할 수 있다. GNU awk 같은 구현의 확장 기능, 옵션, 수치·로케일 동작까지 같다고 전제하지 않는다. 기존 AWK 프로그램의 기능과 결과를 확인한 뒤 실행기를 전환하고 alias만으로 호환성을 가정하지 않는다."
-          },
-          {
-            "from": "sort",
-            "to": "ssort",
-            "why": "대용량 처리 느림",
-            "group": "sort-chain",
-            "problem": "대용량 정렬 도구 후보의 기능·호환성을 확인해야 한다",
-            "solution": "등록된 프로젝트·설치 명령의 검증 필요",
-            "relation": "alternative",
-            "install": "확인 필요",
-            "tldr": "ssort",
-            "url": "https://github.com/ssort/ssort",
-            "boundary": "현재 등록된 프로젝트 주소와 대용량 텍스트 정렬 도구의 정체를 확인하지 못해 sort 대체 가능 여부를 판단 보류한다. 옵션·로케일·수치 정렬·출력 호환을 확인하기 전에는 설치나 alias 치환의 근거로 사용하지 않는다."
           },
           {
             "from": "jq",
@@ -1653,6 +1674,34 @@
             "description": "Bash와 다른 객체 Pipeline, 서비스 관리, Windows 운영 명령.",
             "tags": [
               "base"
+            ]
+          },
+          {
+            "name": "Oh My Posh",
+            "tool_id": "oh-my-posh",
+            "kind": "cli",
+            "description": "여러 셸에서 사용할 수 있는 테마 기반 프롬프트 렌더러. 셸이나 플러그인 관리자는 아니다.",
+            "section": "프롬프트",
+            "url": "https://github.com/JanDeDobbeleer/oh-my-posh",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/JanDeDobbeleer/oh-my-posh"
+              }
+            ]
+          },
+          {
+            "name": "Powerlevel10k",
+            "tool_id": "powerlevel10k",
+            "kind": "plugin",
+            "description": "Zsh 전용 프롬프트 테마. 독립 셸이 아니며 프로젝트의 지원 상태를 확인해야 한다.",
+            "section": "프롬프트",
+            "url": "https://github.com/romkatv/powerlevel10k",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/romkatv/powerlevel10k"
+              }
             ]
           }
         ],
@@ -3776,6 +3825,32 @@
             "description": "HTTPie의 요청 문법과 설계를 재구현하며 빠른 실행에 초점을 둔 HTTP 요청 CLI",
             "tldr": "xh",
             "url": "https://github.com/ducaale/xh"
+          },
+          {
+            "name": "Posting",
+            "tool_id": "posting",
+            "kind": "tui",
+            "description": "HTTP 요청을 구성하고 응답을 탐색하는 터미널 기반 API 클라이언트.",
+            "url": "https://github.com/darrenburns/posting",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/darrenburns/posting"
+              }
+            ]
+          },
+          {
+            "name": "ATAC",
+            "tool_id": "atac",
+            "kind": "tui",
+            "description": "컬렉션과 환경을 활용해 API 요청을 관리하는 터미널 클라이언트.",
+            "url": "https://github.com/Julien-cpsn/ATAC",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/Julien-cpsn/ATAC"
+              }
+            ]
           }
         ],
         "relations": [
@@ -4185,6 +4260,19 @@
                 "url": "https://cli.github.com/manual/"
               }
             ]
+          },
+          {
+            "name": "GitUI",
+            "tool_id": "gitui",
+            "kind": "tui",
+            "description": "스테이징, 커밋, 변경 이력 탐색을 지원하는 Git용 터미널 UI. Git 자체의 대체재는 아니다.",
+            "url": "https://github.com/gitui-org/gitui",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/gitui-org/gitui"
+              }
+            ]
           }
         ],
         "relations": [
@@ -4425,21 +4513,6 @@
             ]
           },
           {
-            "name": "tinty",
-            "tool_id": "tinty",
-            "kind": "cli",
-            "role": "Scheme 기반의 여러 개발 도구 테마 관리",
-            "description": "Base16·Base24·Tinted8 Scheme 및 도구별 테마를 동기화하고 선택·적용하는 CLI 관리자",
-            "url": "https://github.com/tinted-theming/tinty",
-            "official": [
-              {
-                "label": "Tinty CLI·설정 문서",
-                "url": "https://github.com/tinted-theming/tinty#cli"
-              }
-            ],
-            "tags": []
-          },
-          {
             "name": "Home Manager",
             "description": "Nix 기반 사용자 패키지와 dotfiles의 선언적 관리",
             "url": "https://nix-community.github.io/home-manager/",
@@ -4485,6 +4558,56 @@
         ]
       },
       {
+        "id": "theme-management",
+        "name": "Theme Management",
+        "domain": "domain:environment",
+        "why": "여러 개발 도구의 색상 테마를 일관되게 관리한다.",
+        "commands": [
+          {
+            "name": "tinty",
+            "tool_id": "tinty",
+            "kind": "cli",
+            "role": "Scheme 기반의 여러 개발 도구 테마 관리",
+            "description": "Base16·Base24·Tinted8 Scheme 및 도구별 테마를 동기화하고 선택·적용하는 CLI 관리자",
+            "url": "https://github.com/tinted-theming/tinty",
+            "official": [
+              {
+                "label": "Tinty CLI·설정 문서",
+                "url": "https://github.com/tinted-theming/tinty#cli"
+              }
+            ],
+            "tags": []
+          },
+          {
+            "name": "pywal",
+            "tool_id": "pywal",
+            "kind": "cli",
+            "description": "이미지에서 색상 팔레트를 추출해 여러 프로그램에 적용하는 도구. 원본 프로젝트는 유지보수 상태를 별도로 확인해야 한다.",
+            "url": "https://github.com/dylanaraps/pywal",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/dylanaraps/pywal"
+              }
+            ]
+          },
+          {
+            "name": "wallust",
+            "tool_id": "wallust",
+            "kind": "cli",
+            "description": "이미지 기반 팔레트 생성 및 템플릿 적용 도구.",
+            "url": "https://github.com/explosion-mental/wallust",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/explosion-mental/wallust"
+              }
+            ]
+          }
+        ],
+        "relations": []
+      },
+      {
         "id": "task-management",
         "name": "Task Management",
         "domain": "domain:environment",
@@ -4515,6 +4638,19 @@
           },
           {
             "name": "make"
+          },
+          {
+            "name": "Task",
+            "tool_id": "go-task",
+            "kind": "cli",
+            "description": "YAML 기반 Taskfile로 반복 작업과 의존성을 정의하는 태스크 러너.",
+            "url": "https://github.com/go-task/task",
+            "official": [
+              {
+                "label": "공식 저장소",
+                "url": "https://github.com/go-task/task"
+              }
+            ]
           }
         ],
         "relations": [
