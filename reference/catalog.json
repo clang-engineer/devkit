@@ -341,11 +341,6 @@
             "tldr": "fx"
           },
           {
-            "name": "jiq",
-            "description": "jq 필터를 대화형으로 작성하며 JSON을 탐색하는 도구",
-            "tldr": "jiq"
-          },
-          {
             "name": "gron",
             "description": "JSON을 grep하기 쉬운 할당문 형태로 펼치는 도구",
             "tldr": "gron"
@@ -436,19 +431,6 @@
             "install": "brew install fx",
             "tldr": "fx",
             "url": "https://github.com/antonmedv/fx"
-          },
-          {
-            "from": "jq",
-            "to": "jiq",
-            "why": "대화형 사용 어려움",
-            "group": "json-hub",
-            "problem": "jq 필터를 미리 보지 못하고, 대화형 탐색이 불가하다",
-            "solution": "실시간 필터링, 대화형 jq 실행, 미리보기",
-            "relation": "specialized",
-            "install": "brew install jiq",
-            "tldr": "jiq",
-            "url": "https://github.com/fiatjaf/jiq",
-            "boundary": "jq 표현식을 입력하며 결과를 미리 보는 대화형 탐색을 보완한다. 일반 jq 실행의 모든 옵션·배치 동작을 대신하는 도구로 취급하지 않는다. 완성한 필터를 스크립트에서 실행할 때는 jq를 유지한다."
           },
           {
             "from": "jq",
@@ -932,6 +914,12 @@
                 "url": "https://docs.tealdeer.org/stable/usage.html"
               }
             ]
+          },
+          {
+            "name": "navi",
+            "description": "치트시트에서 명령을 검색하고 인자를 채우는 대화형 도구",
+            "usage": "navi --print — 고른 명령을 출력한다.",
+            "url": "https://github.com/denisidoro/navi"
           }
         ],
         "relations": [
@@ -947,6 +935,17 @@
             "install": "brew install tealdeer",
             "tldr": "tealdeer",
             "url": "https://docs.tealdeer.org/stable/usage.html"
+          },
+          {
+            "from": "tldr",
+            "to": "navi",
+            "why": "예제를 찾은 뒤 인자를 채워 셸에서 쓰고 싶다.",
+            "group": "help-client",
+            "problem": "예제를 찾은 뒤 인자를 채워 셸에서 쓰고 싶다.",
+            "solution": "치트시트를 검색하고 선택한 명령에 인자를 입력한다.",
+            "relation": "alternative",
+            "boundary": "tldr는 명령 이름으로 예제를 조회하며, navi는 등록한 치트시트에서 실행할 명령을 고른다.",
+            "url": "https://github.com/denisidoro/navi"
           }
         ]
       },
@@ -3002,6 +3001,18 @@
           },
           {
             "name": "bat"
+          },
+          {
+            "name": "lnav",
+            "description": "여러 로그 파일을 시간순으로 탐색하는 터미널 로그 뷰어",
+            "usage": "lnav app.log — 로그 파일을 열어 탐색한다.",
+            "url": "https://github.com/tstack/lnav"
+          },
+          {
+            "name": "GoAccess",
+            "description": "웹 접근 로그를 집계하는 분석 도구",
+            "usage": "goaccess access.log --log-format=COMBINED — Combined 포맷의 접근 로그를 집계한다.",
+            "url": "https://goaccess.io/"
           }
         ],
         "relations": [
@@ -3030,6 +3041,28 @@
             "install": "brew install bat",
             "tldr": "bat",
             "url": "https://github.com/sharkdp/bat"
+          },
+          {
+            "from": "less",
+            "to": "lnav",
+            "why": "여러 파일에서 같은 시점에 발생한 오류를 함께 보고 싶다.",
+            "group": "log-analysis",
+            "problem": "여러 파일에서 같은 시점에 발생한 오류를 함께 보고 싶다.",
+            "solution": "인식한 로그 형식에서 시각과 필드를 읽어 통합 보기와 SQL 조회를 제공한다.",
+            "relation": "specialized",
+            "boundary": "여러 줄의 일반 텍스트를 바로 읽을 때는 less로 충분하다.",
+            "url": "https://github.com/tstack/lnav"
+          },
+          {
+            "from": "lnav",
+            "to": "GoAccess",
+            "why": "요청별 기록에서 빈번한 URL과 상태 코드 분포를 확인하고 싶다.",
+            "group": "log-analysis",
+            "problem": "요청별 기록에서 빈번한 URL과 상태 코드 분포를 확인하고 싶다.",
+            "solution": "지정한 접근 로그 포맷을 읽어 트래픽을 집계한다.",
+            "relation": "specialized",
+            "boundary": "웹 접근 로그의 요약 통계에 특화되어 있다.",
+            "url": "https://goaccess.io/"
           }
         ]
       },
