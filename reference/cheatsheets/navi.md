@@ -5,7 +5,7 @@
 ## 전체 작동 모델 — 작업 선택에서 명령 완성까지
 
 ```text
-Cheatsheet sources (.cheat / .cheat.md, tldr, cheat.sh)
+Cheatsheet sources (로컬 .cheat / .cheat.md 또는 명령별 외부 조회)
         │ 작업 정의
         ▼
 Cheat selection (fzf / skim)
@@ -166,7 +166,55 @@ Fish 위젯의 기본 호출 키는 Ctrl-G다. 명령줄에 삽입한 뒤 실행
 | `navi repo browse` | 추천 치트시트 저장소 탐색 |
 | `navi repo add URL` | 저장소 추가 |
 | `navi --tldr tar` / `navi --cheatsh tar` | 외부 예제 조회 |
-| `navi info cheats-path` / `navi info config-path` | 자료 / 설정 경로 확인 |
+| `navi info default-cheats-path` / `navi info config-path` | 자료 / 설정 경로 확인 |
+
+### 자료 공급 방식 — 저장소와 외부 조회
+
+```text
+Community / Custom .cheat ───────────────┐
+                                         ├─ 로컬 자료 ──> navi / Ctrl-G
+tldr Markdown ── 외부 변환 ──> .cheat ────┘
+
+tldr / cheat.sh ── 명령별 조회 ──> navi --tldr / --cheatsh
+```
+
+| 방식 | 범위 | 동적 인자 | 오프라인 |
+|---|---|---|---|
+| 공식 Community Cheats | 커뮤니티가 작성한 작업 | 정의된 경우 지원 | 로컬 저장 후 가능 |
+| tldr 직접 조회 | 지정한 명령의 예제 | 후보 생성 정의 없음 | 보장하지 않음 |
+| tldr 변환 저장소 | 설치한 변환 템플릿 전체 | 별도 보강 필요 | 로컬 저장 후 가능 |
+| Custom | 직접 정의한 작업 | 필요에 따라 정의 | 로컬 저장 후 가능 |
+
+```sh
+navi repo add denisidoro/cheats           # 공식 커뮤니티 자료
+navi --tldr git --print                  # git 예제 선택 후 명령 출력
+navi repo add denisidoro/navi-tldr-pages  # 변환된 tldr 자료 가져오기
+```
+
+`--tldr`는 명령별 외부 조회이며 tldr 전체를 기본 위젯 검색 목록에 등록하는 기능은 아니다. 전체 통합 검색이 필요하면 변환된 .cheat 자료를 로컬 검색 경로에 배치한다.
+
+### tldr 변환과 동적 인자 보강
+
+tldr는 정형화된 Markdown 예제를 제공한다. [navi-tldr-pages](https://github.com/denisidoro/navi-tldr-pages)는 이를 navi 형식으로 변환한 자료와 변환 스크립트를 제공한다.
+
+```text
+tldr Markdown
+  # git switch             → % git-switch (태그 예시)
+  - Switch branch:         → # Switch branch
+  git switch {{branch}}    → git switch <branch>
+                                   │
+                                   └─ 선택적 보강: $ branch: git branch ...
+```
+
+형식 변환과 동적 후보 생성은 별개의 작업이다. tldr 원본에는 실행 환경에서 브랜치·PID·서비스 등을 조회하는 후보 생성 명령이 정의되어 있지 않다.
+
+공식 변환 저장소의 README에 따르면 갱신은 프로젝트 루트에 tldr 원본을 clone한 뒤 `./scripts/translate`를 실행하는 방식이다. 생성된 파일은 직접 수정하지 않는다. 최신 tldr 문법과의 호환성은 별도 검증이 필요하며, 변환 저장소의 갱신 시점도 확인해야 한다.
+
+자료 선택 기준: 넓은 명령어 범위와 최신성은 tldr 원본, 동적 인자 활용은 커뮤니티·개인 템플릿이 유리하다. 변환본과 커뮤니티 자료를 함께 사용하면 중복 예제가 나타날 수 있다. 개인 환경에 맞춘 수집·배포 정책은 dotfiles에서 관리한다.
+
+근거: [외부 치트시트 사용](https://github.com/denisidoro/navi/blob/master/docs/cheatsheet/README.md) · [변환 프로젝트](https://github.com/denisidoro/navi-tldr-pages).
+
+### 설정과 경로
 
 자료 경로 우선순위는 `NAVI_PATH` → 설정의 `cheats.paths` → 플랫폼 기본값이다.
 
@@ -191,6 +239,9 @@ shell:
 | 유형 | 프로젝트 | 역할 |
 |---|---|---|
 | 커뮤니티 템플릿 | [denisidoro/cheats](https://github.com/denisidoro/cheats) | 공유 치트시트 |
+| 변환 | [navi-tldr-pages](https://github.com/denisidoro/navi-tldr-pages) | tldr 예제를 로컬 navi 템플릿으로 변환 |
+| 작성 지원 | [VS Code 확장](https://github.com/yanivmo/navi-cheatsheet-language) | 치트시트 문법 강조 |
+| 문서 연동 | [TiddlyWiki Plugin](https://github.com/bimlas/tw5-navi-cheatsheet) | 노트에서 치트시트 생성 |
 | 탐색 | [Featured repositories](https://github.com/denisidoro/navi/blob/master/docs/usage/commands/repo/README.md) | 추천 저장소 탐색 |
 | 연동 | [tldr](https://github.com/tldr-pages/tldr), [cheat.sh](https://github.com/chubin/cheat.sh) | 외부 예제 자료 |
 | 선택 엔진 | [fzf](https://github.com/junegunn/fzf), [skim](https://github.com/lotabout/skim) | 대화형 선택 |
