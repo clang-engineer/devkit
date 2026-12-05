@@ -40,6 +40,8 @@ Core Tool
 
 Microkernel은 **플러그인 호스트**, Ports and Adapters는 **외부 의존성 분리**, Pipes and Filters는 **독립 처리 단계의 조합**에 초점을 둔다. 상호 배타적이지 않고 플러그인이 반드시 호스트와 같은 프로세스에서 실행되는 것도 아니다.
 
+예를 들어 zoxide는 방문 이력에서 디렉터리를 찾고, `zoxide query -i`는 fzf로 후보를 고르게 한다. Yazi도 zoxide와 연동해 방문했던 디렉터리로 이동한다. Yazi에서 Lua 플러그인을 로드하는 것과 외부 도구를 호출하는 것은 서로 다른 확장 방식이다.
+
 하위 설계 패턴으로 Strategy(동작 교체), Observer(이벤트 구독), Adapter(인터페이스 변환), Dependency Injection(구현 주입)을 연결할 수 있다. GoF Adapter와 Ports and Adapters는 설계 범위가 다르다.
 
 ## 2. 탐색할 다섯 영역
