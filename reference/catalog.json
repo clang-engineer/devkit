@@ -5692,6 +5692,23 @@
             "file": "fish.md"
           },
           {
+            "slug": "nushell",
+            "name": "Nushell",
+            "desc": "구조화 데이터 파이프라인, 표 필터링·정렬, 외부 명령과 설정 문법.",
+            "tldr": "common/nu",
+            "official": [
+              {
+                "label": "Nushell Book",
+                "url": "https://www.nushell.sh/book/"
+              }
+            ],
+            "custom": {
+              "label": "Nushell — 구조화 데이터 파이프라인",
+              "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/nushell.md"
+            },
+            "file": "nushell.md"
+          },
+          {
             "slug": "powershell",
             "name": "PowerShell",
             "desc": "Bash와 다른 객체 Pipeline, 서비스 관리, Windows 운영 명령.",
