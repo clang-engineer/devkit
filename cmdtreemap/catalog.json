@@ -48,12 +48,12 @@
         },
         {
           "name": "du",
-          "description": "파일·디렉터리의 디스크 사용량을 계산하는 기본 도구",
+          "description": "du(disk usage): 파일·디렉터리별 디스크 사용량을 계산하는 기본 도구. 파일시스템 전체 여유 공간은 df로 확인한다.",
           "tldr": "du"
         },
         {
           "name": "dust",
-          "description": "디스크 사용량을 시각적 트리와 막대로 보여주는 도구",
+          "description": "dust(du + rust): 파일·디렉터리별 디스크 사용량을 시각적 트리와 막대로 보여주는 du 대안",
           "tldr": "dust"
         },
         {
@@ -3131,17 +3131,17 @@
         },
         {
           "name": "df",
-          "description": "파일시스템별 디스크 여유 공간을 출력하는 기본 도구",
+          "description": "df(disk free): 파일시스템별 전체·사용·여유 디스크 공간을 출력하는 기본 도구. Linux free 명령에서 파생된 이름이 아니다.",
           "tldr": "df"
         },
         {
           "name": "duf",
-          "description": "디스크 사용량과 여유 공간을 표 형태로 보기 좋게 표시하는 df 대안",
+          "description": "duf(Disk Usage/Free Utility): 파일시스템별 디스크 사용량과 여유 공간을 표로 보여주는 df 대안. 경로별 사용량은 du·dust로 확인한다.",
           "tldr": "duf"
         },
         {
           "name": "free",
-          "description": "시스템 메모리 사용량을 출력하는 기본 도구",
+          "description": "free: Linux의 시스템 메모리(RAM)·스왑 사용량을 출력하는 명령. 디스크 여유 공간을 조회하는 df와는 별개다.",
           "tldr": "free"
         },
         {
