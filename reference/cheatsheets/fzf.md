@@ -105,6 +105,23 @@ fd -t f | fzf --preview 'bat --color=always -- {}'
 | `--delimiter` | 필드 구분 기준 |
 | `--with-nth` | 표시할 필드 변환 |
 
+### 필드 표시와 가로 스크롤
+
+`--delimiter`로 분리한 필드를 `--with-nth`로 골라 **표시 순서**를 바꾼다.
+입력 원문은 유지되어 선택 결과에는 변환 전 행이 반환된다.
+
+```sh
+printf 'group:description:command\n' |
+  fzf --delimiter : --with-nth=1,3,2
+```
+
+이 예제는 `group:command:description` 순서로 표시한다. 화면 밖에 있는
+검색 일치를 보여 주려고 fzf가 행을 자동으로 가로 이동할 수 있으며,
+`--no-hscroll`은 그 동작을 끈다. **입력 제공자가 이미 잘라서 넘긴
+문자는 fzf가 복원할 수 없다.** 원문 필드를 별도로 제공한다면 그 필드를
+선택해야 한다. navi에서의 표시용·원문 필드 구분은
+[navi 치트시트](navi.md#fzf-목록의-필드너비resize)를 참고한다.
+
 ## 4. Interaction — 이벤트와 액션
 
 ```text
