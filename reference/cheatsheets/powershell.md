@@ -37,7 +37,29 @@ $items = @(1, 2, 3) # 배열
 
 PowerShell의 파이프라인은 텍스트가 아닌 **객체와 속성**을 중심으로 읽는다. 다만 외부 실행 파일은 텍스트 스트림을 주고받을 수 있으므로 구분한다.
 
-### Bash와 핵심 차이
+| 도구 | 관계 |
+|------|------|
+| WSL | Linux에서 PowerShell 사용 |
+| [Windows Terminal](windows-terminal.md) | PowerShell 등을 실행하는 터미널; 탭과 pane은 Terminal 기능 |
+| Azure | PowerShell로 Azure 관리 |
+
+## 30초만 본다면 (Bash → PowerShell)
+
+| Bash | PowerShell |
+|---|---|
+| `var=1` | `$var = 1` |
+| `$HOME` | `$env:HOME` 또는 `$HOME` |
+| `export FOO=1` | `$env:FOO = "1"` |
+| `ls -la` | `Get-ChildItem -Force` (`ls`/`dir`은 alias) |
+| `grep pattern file` | `Select-String -Pattern pattern file` (`sls`) |
+| `find . -name "*.py"` | `Get-ChildItem -Recurse -Filter *.py` |
+| `cat file` | `Get-Content file` (`gc`) |
+| `which cmd` | `Get-Command cmd` (`gcm`) |
+| `curl URL` | `Invoke-WebRequest URL` (`iwr`) — **PS 5.1 한정** alias라 옵션 다름 (PS 7은 alias 없음 → 진짜 `curl.exe`) |
+| 파이프(텍스트) | 파이프(**객체** — `Select-Object`, `Where-Object`) |
+| `cmd1 && cmd2` | PS 7+: 그대로 / PS 5.1: `cmd1; if ($?) { cmd2 }` |
+
+## Bash와 핵심 차이
 
 | 영역 | Bash | PowerShell |
 |------|------|------------|

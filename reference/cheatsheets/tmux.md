@@ -224,6 +224,18 @@ bind s choose-tree -Zs -O name
 
 설정·자동화의 대표 명령은 `set-option`, `bind-key`, `set-hook`, `display-message -p`다. 터미널 색상·TERM 호환성은 [tmux FAQ](https://github.com/tmux/tmux/wiki/FAQ#how-do-i-use-rgb-colour)와 [설정 상속 글](https://github.com/clang-engineer/clang-engineer.github.io/blob/main/_posts/tmux/2026-07-12-oh-my-tmux.md)을 참고한다. 플러그인 설치는 [TPM](https://github.com/tmux-plugins/tpm)에서 다룬다.
 
+### Oh My Tmux 로컬 설정 비교
+
+OMT의 최신 `.tmux.conf.local` 기본값과 현재 적용된 파일을 비교한다. 차이가 있으면 `git diff --no-index`가 종료 코드 `1`을 반환하는 것은 정상이다.
+
+```zsh
+git diff --no-index --color=always \
+  <(curl -fsSL 'https://raw.githubusercontent.com/gpakosz/.tmux/master/.tmux.conf.local') \
+  ~/.tmux.conf.local
+```
+
+Chezmoi로 관리하는 적용 전 source를 비교하려면 마지막 인수를 `"$(chezmoi source-path ~/.tmux.conf.local)"`로 바꾼다.
+
 ## 필요한 경우 확장하기
 
 - **기본 키와 옵션의 정확한 동작:** [tmux 공식 매뉴얼](https://man7.org/linux/man-pages/man1/tmux.1.html)

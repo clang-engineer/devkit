@@ -5611,6 +5611,22 @@
             "file": "ghostty.md"
           },
           {
+            "slug": "windows-terminal",
+            "name": "Windows Terminal",
+            "desc": "Windows의 탭·Pane·Profile과 wt.exe 명령을 관리하는 터미널 에뮬레이터.",
+            "official": [
+              {
+                "label": "Windows Terminal documentation",
+                "url": "https://learn.microsoft.com/windows/terminal/"
+              }
+            ],
+            "custom": {
+              "label": "Windows Terminal — 탭·Pane·Profile",
+              "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/windows-terminal.md"
+            },
+            "file": "windows-terminal.md"
+          },
+          {
             "slug": "yazi",
             "name": "Yazi",
             "desc": "Rust 기반 터미널 파일 매니저의 검색, 키맵, 플러그인.",
