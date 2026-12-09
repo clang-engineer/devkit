@@ -221,6 +221,7 @@ ya pkg list
 | [duckdb](https://github.com/wylie102/duckdb.yazi) | 데이터 파일 hover / `g H` 왼쪽 · `g L` 오른쪽 열 이동 | 이 설정에서는 CSV·TSV·JSON·Parquet·XLSX와 `.duckdb` 미리보기 |
 | [piper](https://github.com/yazi-rs/plugins/tree/main/piper.yazi) | `.md` hover 시 자동 | `glow` 출력으로 Markdown 렌더링. Piper는 외부 명령 출력을 미리보기로 연결 |
 | [toggle-pane](https://github.com/yazi-rs/plugins/tree/main/toggle-pane.yazi) | `T` | `max-preview`: 미리보기 최대화 ↔ 원래 패널 비율 복원 |
+| [full-border](https://github.com/yazi-rs/plugins/tree/main/full-border.yazi) | 자동 — 시작 시 적용 | 패널에 둥근 테두리를 추가. `init.lua`의 `setup()`으로 활성화 |
 | [smart-enter](https://github.com/yazi-rs/plugins/tree/main/smart-enter.yazi) | `l` | 현재 항목이 폴더면 진입, 파일이면 열기. 기본 설정에서는 다중 선택이 있어도 hover 항목만 열기 |
 | [smart-paste](https://github.com/yazi-rs/plugins/tree/main/smart-paste.yazi) | `p` — 기본 붙여넣기 키 대체 | 커서가 폴더 위면 그 안에, 파일 위거나 목록이 비었으면 현재 디렉터리에 붙여넣기. `P`는 기본 덮어쓰기 붙여넣기 유지 |
 | [zoom](https://github.com/yazi-rs/plugins/tree/main/zoom.yazi) | `+` 확대 | 작은 이미지 배율만 확대; 축소 키는 미설정. `T`의 패널 최대화와 별개이며 ImageMagick ≥ 7.1.1 필요. 큰 이미지는 `preview.max_width`·`max_height`와 패널 크기 한도에 걸리면 확대되지 않음 |
