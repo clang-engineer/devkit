@@ -224,12 +224,11 @@ ya pkg list
 | [full-border](https://github.com/yazi-rs/plugins/tree/main/full-border.yazi) | 자동 — 시작 시 적용 | 패널에 둥근 테두리를 추가. `init.lua`의 `setup()`으로 활성화 |
 | [smart-enter](https://github.com/yazi-rs/plugins/tree/main/smart-enter.yazi) | `l` | 현재 항목이 폴더면 진입, 파일이면 열기. 기본 설정에서는 다중 선택이 있어도 hover 항목만 열기 |
 | [smart-paste](https://github.com/yazi-rs/plugins/tree/main/smart-paste.yazi) | `p` — 기본 붙여넣기 키 대체 | 커서가 폴더 위면 그 안에, 파일 위거나 목록이 비었으면 현재 디렉터리에 붙여넣기. `P`는 기본 덮어쓰기 붙여넣기 유지 |
-| [zoom](https://github.com/yazi-rs/plugins/tree/main/zoom.yazi) | `+` 확대 | 작은 이미지 배율만 확대; 축소 키는 미설정. `T`의 패널 최대화와 별개이며 ImageMagick ≥ 7.1.1 필요. 큰 이미지는 `preview.max_width`·`max_height`와 패널 크기 한도에 걸리면 확대되지 않음 |
 | [mime-ext](https://github.com/yazi-rs/plugins/tree/main/mime-ext.yazi) | 자동 — MIME 판별 | 이름·확장자 기반으로 판별. 이 설정은 알 수 없는 로컬 이름·확장자만 `file(1)`로 재판별하며, 알려진 확장자가 실제 내용과 다르면 오판 가능 |
 
 `V` → 이동 키는 이 사용자 설정의 범위 선택이다(`visual_mode`); 플러그인은 아니다. 위 기본 키 표의 `v`와 구분한다.
 
-**북마크 사용:** 등록할 항목에 커서를 두고 저장 키 → 문자 키(예: `a`)를 누른다. 다른 위치에서 이동 키 → 같은 문자 키를 누르면 등록한 위치로 돌아온다. 삭제는 개별 항목과 전체 삭제를 구분한다. 기본 `file_pick_mode = "hover"`는 현재 디렉터리 자체가 아니라 커서가 가리키는 항목을 저장한다.
+**북마크 사용:** 등록할 항목에 커서를 두고 `m` → 문자 키(예: `a`)로 저장한다. 다른 폴더에서 `` ` `` → `a`로 이동한 뒤 `H`로 이전 폴더에 돌아가고, `L`로 다시 앞으로 간다. `H`/`L`은 **디렉터리 방문 기록**이라 같은 폴더의 파일 위치만 바뀐 경우 커서 위치까지 복원하지 않는다. `Esc`는 선택·검색 해제용으로 유지하며, 복귀 키로 덮어쓰지 않는다. 기본 `file_pick_mode = "hover"`는 현재 디렉터리 자체가 아니라 커서가 가리키는 항목을 저장한다.
 
 **넓은 데이터 확인:** 데이터 파일에 커서 → 미리보기 최대화 → 열 이동. DuckDB의 세로 이동은 `J` / `K`이고, 파일 맨 위에서 `K`를 누르면 표준/요약 보기 전환도 가능하다. `.xlsx`는 잠근 플러그인 버전에서 DuckDB `spatial` 확장을 사용하므로 확장 설치·로드가 가능한 환경이 필요하다.
 
@@ -238,13 +237,13 @@ ya pkg list
 #### 의존성·호환성 확인
 
 ```fish
-for cmd in git chmod ouch duckdb glow magick
+for cmd in git chmod ouch duckdb glow
     command -v $cmd
 end
 ya pkg list
 ```
 
-`git`·`bookmarks`·`duckdb`·`mime-ext`는 이 설정의 `init.lua`에서 초기화한다. `mime-ext.local`의 `fallback_file1 = true`로 알 수 없는 로컬 파일의 기존 판별을 유지한다. 자동 미리보기는 `yazi.toml`의 previewer 연결이 필요하고, Git 상태는 fetcher 연결도 필요하다. 데이터 preloader는 CSV·TSV·JSON·Parquet·XLSX에 연결되어 있다. Markdown 미리보기가 비면 `glow`, 압축 목록이 비면 `ouch`, 데이터 미리보기가 실패하면 DuckDB CLI와 확장을 먼저 확인한다. 이미지 확대가 실패하면 `magick -version`과 터미널 이미지 지원을 확인한다.
+`git`·`bookmarks`·`duckdb`·`mime-ext`는 이 설정의 `init.lua`에서 초기화한다. `mime-ext.local`의 `fallback_file1 = true`로 알 수 없는 로컬 파일의 기존 판별을 유지한다. 자동 미리보기는 `yazi.toml`의 previewer 연결이 필요하고, Git 상태는 fetcher 연결도 필요하다. 데이터 preloader는 CSV·TSV·JSON·Parquet·XLSX에 연결되어 있다. Markdown 미리보기가 비면 `glow`, 압축 목록이 비면 `ouch`, 데이터 미리보기가 실패하면 DuckDB CLI와 확장을 먼저 확인한다.
 
 안정 버전 Yazi 26.9.1에서는 `mime-ext`의 자동 등록 helper 대신 `yazi.toml`의 fetcher 규칙으로 디렉터리·로컬·원격 MIME 공급자를 연결한다. 디렉터리는 기본 `mime.dir` 처리를 유지한다.
 
