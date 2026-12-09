@@ -208,6 +208,47 @@ ya pkg list
 
 플러그인 설치 후 초기화 코드·키맵은 **각 플러그인의 README를 확인**한다. Git 변경 상태는 `git.yazi`, 실제 stage/commit/rebase는 Lazygit에 맡기는 식으로 역할을 분리하면 된다.
 
+### 플러그인 사용 예시 — 탐색·작업·미리보기
+
+아래 키는 **Yazi 기본값이 아닌 사용자 설정 예시**다. `c m`처럼 띄어 쓴 키는 순서대로 누른다. 설치만으로 키맵·미리보기 연결이 생기지는 않는다. 실제 설치 목록·버전·초기화·키맵은 [dotfiles의 Yazi 설정](https://github.com/clang-engineer/dotfiles/tree/main/chezmoi/dot_config/yazi)을 원본으로 관리한다.
+
+| 플러그인 | 키 / 실행 시점 | 대상과 결과 |
+|---|---|---|
+| [git](https://github.com/yazi-rs/plugins/tree/main/git.yazi) | 자동 — 디렉터리 목록 갱신 | Git 변경 상태 표시. stage·commit을 수행하는 도구는 아님 |
+| [chmod](https://github.com/yazi-rs/plugins/tree/main/chmod.yazi) | `c m` | 선택 파일의 권한 변경. Unix 전용 |
+| [bookmarks](https://github.com/dedukun/bookmarks.yazi) | `m` 저장 · `` ` `` 이동 · `b d` 삭제 · `b D` 전체 삭제 | 현재 항목을 문자 키에 등록하고 다시 찾아감. `persist = "all"` 설정이면 종료 후에도 모든 북마크 유지 |
+| [ouch](https://github.com/ndtoan96/ouch.yazi) | `C` 압축 / 압축 파일 hover 시 자동 미리보기 | 선택 항목을 압축하거나 압축 내부 목록 표시. 출력 파일 확장자로 압축 형식 결정 |
+| [duckdb](https://github.com/wylie102/duckdb.yazi) | 데이터 파일 hover / `g H` 왼쪽 · `g L` 오른쪽 열 이동 | 이 설정에서는 CSV·TSV·JSON·Parquet·XLSX와 `.duckdb` 미리보기 |
+| [piper](https://github.com/yazi-rs/plugins/tree/main/piper.yazi) | `.md` hover 시 자동 | `glow` 출력으로 Markdown 렌더링. Piper는 외부 명령 출력을 미리보기로 연결 |
+| [toggle-pane](https://github.com/yazi-rs/plugins/tree/main/toggle-pane.yazi) | `T` | `max-preview`: 미리보기 최대화 ↔ 원래 패널 비율 복원 |
+| [smart-enter](https://github.com/yazi-rs/plugins/tree/main/smart-enter.yazi) | `l` | 현재 항목이 폴더면 진입, 파일이면 열기. 기본 설정에서는 다중 선택이 있어도 hover 항목만 열기 |
+| [smart-paste](https://github.com/yazi-rs/plugins/tree/main/smart-paste.yazi) | `p` — 기본 붙여넣기 키 대체 | 커서가 폴더 위면 그 안에, 파일 위거나 목록이 비었으면 현재 디렉터리에 붙여넣기. `P`는 기본 덮어쓰기 붙여넣기 유지 |
+| [zoom](https://github.com/yazi-rs/plugins/tree/main/zoom.yazi) | `+` 확대 | 작은 이미지 배율만 확대; 축소 키는 미설정. `T`의 패널 최대화와 별개이며 ImageMagick ≥ 7.1.1 필요. 큰 이미지는 `preview.max_width`·`max_height`와 패널 크기 한도에 걸리면 확대되지 않음 |
+| [mime-ext](https://github.com/yazi-rs/plugins/tree/main/mime-ext.yazi) | 자동 — MIME 판별 | 이름·확장자 기반으로 판별. 이 설정은 알 수 없는 로컬 이름·확장자만 `file(1)`로 재판별하며, 알려진 확장자가 실제 내용과 다르면 오판 가능 |
+
+`V` → 이동 키는 이 사용자 설정의 범위 선택이다(`visual_mode`); 플러그인은 아니다. 위 기본 키 표의 `v`와 구분한다.
+
+**북마크 사용:** 등록할 항목에 커서를 두고 저장 키 → 문자 키(예: `a`)를 누른다. 다른 위치에서 이동 키 → 같은 문자 키를 누르면 등록한 위치로 돌아온다. 삭제는 개별 항목과 전체 삭제를 구분한다. 기본 `file_pick_mode = "hover"`는 현재 디렉터리 자체가 아니라 커서가 가리키는 항목을 저장한다.
+
+**넓은 데이터 확인:** 데이터 파일에 커서 → 미리보기 최대화 → 열 이동. DuckDB의 세로 이동은 `J` / `K`이고, 파일 맨 위에서 `K`를 누르면 표준/요약 보기 전환도 가능하다. `.xlsx`는 잠근 플러그인 버전에서 DuckDB `spatial` 확장을 사용하므로 확장 설치·로드가 가능한 환경이 필요하다.
+
+**압축과 해제의 경계:** 압축 시 출력 이름을 `bundle.zip` 또는 `bundle.tar.gz`처럼 지정한다. Ouch 플러그인은 압축·미리보기를 제공하며, 압축 해제는 Yazi 기본 기능 또는 별도로 설정한 opener가 담당한다.
+
+#### 의존성·호환성 확인
+
+```fish
+for cmd in git chmod ouch duckdb glow magick
+    command -v $cmd
+end
+ya pkg list
+```
+
+`git`·`bookmarks`·`duckdb`·`mime-ext`는 이 설정의 `init.lua`에서 초기화한다. `mime-ext.local`의 `fallback_file1 = true`로 알 수 없는 로컬 파일의 기존 판별을 유지한다. 자동 미리보기는 `yazi.toml`의 previewer 연결이 필요하고, Git 상태는 fetcher 연결도 필요하다. 데이터 preloader는 CSV·TSV·JSON·Parquet·XLSX에 연결되어 있다. Markdown 미리보기가 비면 `glow`, 압축 목록이 비면 `ouch`, 데이터 미리보기가 실패하면 DuckDB CLI와 확장을 먼저 확인한다. 이미지 확대가 실패하면 `magick -version`과 터미널 이미지 지원을 확인한다.
+
+안정 버전 Yazi 26.9.1에서는 `mime-ext`의 자동 등록 helper 대신 `yazi.toml`의 fetcher 규칙으로 디렉터리·로컬·원격 MIME 공급자를 연결한다. 디렉터리는 기본 `mime.dir` 처리를 유지한다.
+
+**잠금 버전 호환성:** 이 dotfiles는 북마크 이동의 이벤트 API와 DuckDB 가로 스크롤 재렌더링에 로컬 패치를 적용한다. [설치 스크립트](https://github.com/clang-engineer/dotfiles/blob/main/chezmoi/run_onchange_after_06-install-yazi-plugins.sh.tmpl)가 잠금 패키지를 설치하고 두 패치를 적용하므로, 이 구성을 재현할 때 `ya pkg install`만 실행하는 것과는 다르다. 상세 패치는 [bookmarks](https://github.com/clang-engineer/dotfiles/blob/main/packages/yazi-bookmarks-emit.patch) / [duckdb](https://github.com/clang-engineer/dotfiles/blob/main/packages/yazi-duckdb-scroll.patch)를 참고한다.
+
 > 주의: 키맵은 버전·사용자 설정에 따라 다를 수 있다. Yazi 안에서 `F1`로 실제 할당을 확인한다. `d`는 휴지통 이동, `D`는 영구 삭제이므로 혼동하지 않는다.
 
 ## 더 보기
