@@ -66,6 +66,23 @@
             "url": "https://dev.yorhel.nl/ncdu"
           },
           {
+            "name": "mo",
+            "tool_id": "mole",
+            "kind": "cli",
+            "role": "macOS 디스크 분석·수동 정리",
+            "platforms": [
+              "macos"
+            ],
+            "description": "Mole CLI. 사용량을 분석하고 캐시·프로젝트 산출물·앱을 정리한다. 분석과 --dry-run은 삭제 전 대상 검토에 사용하며 clean·purge·installer는 영구 삭제할 수 있다.",
+            "usage": "mo <analyze|clean|purge|uninstall|installer|optimize|status|history> [옵션] — 삭제 명령은 --dry-run으로 먼저 검토한다.",
+            "examples": [
+              "mo analyze --json ~/Downloads — 지정 경로 사용량 확인",
+              "mo clean --dry-run — 삭제 전 정리 대상 미리보기"
+            ],
+            "install": "brew install mole",
+            "url": "https://github.com/tw93/Mole"
+          },
+          {
             "name": "tree",
             "description": "디렉터리 구조를 트리 형태로 출력하는 도구",
             "tldr": "tree"
@@ -3109,23 +3126,6 @@
             "name": "duf",
             "description": "duf(Disk Usage/Free Utility): 파일시스템별 디스크 사용량과 여유 공간을 표로 보여주는 df 대안. 경로별 사용량은 du·dust로 확인한다.",
             "tldr": "duf"
-          },
-          {
-            "name": "mo",
-            "tool_id": "mole",
-            "kind": "cli",
-            "role": "macOS 디스크 분석·수동 정리",
-            "platforms": [
-              "macos"
-            ],
-            "description": "Mole CLI. 사용량을 분석하고 캐시·프로젝트 산출물·앱을 정리한다. 분석과 --dry-run은 삭제 전 대상 검토에 사용하며 clean·purge·installer는 영구 삭제할 수 있다.",
-            "usage": "mo <analyze|clean|purge|uninstall|installer|optimize|status|history> [옵션] — 삭제 명령은 --dry-run으로 먼저 검토한다.",
-            "examples": [
-              "mo analyze --json ~/Downloads — 지정 경로 사용량 확인",
-              "mo clean --dry-run — 삭제 전 정리 대상 미리보기"
-            ],
-            "install": "brew install mole",
-            "url": "https://github.com/tw93/Mole"
           },
           {
             "name": "free",
