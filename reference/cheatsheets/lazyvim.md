@@ -64,6 +64,7 @@ Plugin Spec의 `opts`는 플러그인 옵션 구성, `dependencies`는 플러그
 |---|---|
 | 파일 탐색기 | `<leader>e` |
 | 파일 찾기 | `<leader>ff` |
+| Git 변경 파일 선택·열기 | `<leader>gs` (Git Status 목록에서 선택 후 Enter) |
 | 내용 검색 | `<leader>sg` |
 | Buffer 선택 | `<leader>,` |
 | 화면 위치 이동 | `s` (Flash) |
