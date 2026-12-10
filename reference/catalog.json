@@ -8,7 +8,7 @@
       {
         "id": "file-operations",
         "name": "File Operations",
-        "domain": "domain:files",
+        "domain": "domain:terminal",
         "aliases": [
           "map-0"
         ],
@@ -274,7 +274,7 @@
       {
         "id": "text-search",
         "name": "Text Search",
-        "domain": "domain:files",
+        "domain": "domain:terminal",
         "aliases": [
           "map-1"
         ],
@@ -320,7 +320,7 @@
       {
         "id": "text-processing",
         "name": "Text Processing",
-        "domain": "domain:files",
+        "domain": "domain:terminal",
         "aliases": [
           "map-2"
         ],
@@ -493,7 +493,7 @@
       {
         "id": "navigation",
         "name": "Navigation",
-        "domain": "domain:files",
+        "domain": "domain:terminal",
         "aliases": [
           "map-4"
         ],
@@ -599,7 +599,7 @@
       {
         "id": "terminal-file-managers",
         "name": "Terminal File Managers",
-        "domain": "domain:files",
+        "domain": "domain:terminal",
         "why": "터미널에서 파일을 탐색·선택·관리하는 경쟁 TUI의 사용성과 설계 우선순위를 비교한다. GitHub Stars는 저장소에서 최신 값을 확인한다.",
         "commands": [
           {
@@ -742,7 +742,7 @@
       {
         "id": "compression",
         "name": "Compression",
-        "domain": "domain:files",
+        "domain": "domain:terminal",
         "aliases": [
           "map-12"
         ],
@@ -2995,7 +2995,7 @@
       {
         "id": "log-monitoring",
         "name": "Log Monitoring",
-        "domain": "domain:operations",
+        "domain": "domain:observability",
         "aliases": [
           "map-3"
         ],
@@ -3086,7 +3086,7 @@
       {
         "id": "system-monitoring",
         "name": "System Monitoring",
-        "domain": "domain:operations",
+        "domain": "domain:desktop",
         "aliases": [
           "map-6"
         ],
@@ -3251,7 +3251,7 @@
       {
         "id": "kubernetes",
         "name": "Kubernetes",
-        "domain": "domain:operations",
+        "domain": "domain:container",
         "aliases": [],
         "why": "클러스터 API를 다루는 CLI와 상태·로그를 탐색하는 대화형 UI의 역할을 구분한다.",
         "commands": [
@@ -3337,7 +3337,7 @@
       {
         "id": "system-services",
         "name": "System Services",
-        "domain": "domain:operations",
+        "domain": "domain:infrastructure",
         "aliases": [],
         "why": "",
         "commands": [
@@ -3352,7 +3352,7 @@
       {
         "id": "network",
         "name": "Network",
-        "domain": "domain:operations",
+        "domain": "domain:network",
         "aliases": [
           "map-7"
         ],
@@ -3495,7 +3495,7 @@
       {
         "id": "remote-shell-environments",
         "name": "Remote Shell Environments",
-        "domain": "domain:operations",
+        "domain": "domain:network",
         "aliases": [],
         "why": "SSH 접속과 원격 셸 환경 배포를 구분하고, 셸 및 확장 패키지를 탐색한다.",
         "commands": [
@@ -3853,7 +3853,7 @@
       {
         "id": "http",
         "name": "HTTP",
-        "domain": "domain:operations",
+        "domain": "domain:network",
         "aliases": [
           "map-10"
         ],
@@ -4409,7 +4409,7 @@
       {
         "id": "window-managers",
         "name": "Window Managers",
-        "domain": "domain:environment",
+        "domain": "domain:desktop",
         "aliases": [
           "map-15"
         ],
@@ -4526,7 +4526,7 @@
       {
         "id": "desktop-automation",
         "name": "Desktop Automation",
-        "domain": "domain:environment",
+        "domain": "domain:desktop",
         "aliases": [],
         "why": "",
         "commands": [
@@ -4610,7 +4610,7 @@
       {
         "id": "theme-management",
         "name": "Theme Management",
-        "domain": "domain:environment",
+        "domain": "domain:desktop",
         "why": "여러 개발 도구의 색상 테마를 일관되게 관리한다.",
         "commands": [
           {
@@ -4677,7 +4677,7 @@
       {
         "id": "task-runners",
         "name": "Task Runners",
-        "domain": "domain:development",
+        "domain": "domain:environment",
         "aliases": [],
         "why": "반복 작업과 명령 묶음을 실행한다.",
         "commands": [
@@ -4838,7 +4838,7 @@
       {
         "id": "runtime-management",
         "name": "Runtime & Package Management",
-        "domain": "domain:development",
+        "domain": "domain:environment",
         "aliases": [
           "purpose:runtime",
           "Runtime Management"
@@ -4989,7 +4989,7 @@
       {
         "id": "containers",
         "name": "Containers",
-        "domain": "domain:development",
+        "domain": "domain:container",
         "aliases": [
           "map-23"
         ],
@@ -5131,7 +5131,7 @@
       {
         "id": "ai-coding",
         "name": "AI Coding Assistants",
-        "domain": "domain:development",
+        "domain": "domain:ai-agent",
         "aliases": [
           "Neovim Plugins · AI",
           "map-30"
@@ -5345,7 +5345,7 @@
       {
         "id": "secret-management",
         "name": "Secret Management",
-        "domain": "domain:operations",
+        "domain": "domain:environment",
         "aliases": [
           "purpose:secrets"
         ],
@@ -5448,7 +5448,7 @@
       {
         "id": "declarative-system-managers",
         "name": "Declarative System Management",
-        "domain": "domain:environment",
+        "domain": "domain:infrastructure",
         "why": "",
         "commands": [
           {
@@ -5479,57 +5479,85 @@
     ],
     "domains": [
       {
+        "id": "domain:ai-agent",
+        "name": "AI Agent"
+      },
+      {
         "id": "domain:terminal",
-        "name": "터미널·셸",
+        "name": "Terminal",
         "aliases": [
-          "터미널·셸 환경"
+          "터미널·셸",
+          "터미널·셸 환경",
+          "domain:files",
+          "파일·검색·텍스트"
         ]
       },
       {
-        "id": "domain:files",
-        "name": "파일·검색·텍스트"
-      },
-      {
         "id": "domain:editor",
-        "name": "편집기·문서",
+        "name": "Editor",
         "aliases": [
+          "편집기·문서",
           "코드·문서 편집"
         ]
       },
       {
-        "id": "domain:vcs",
-        "name": "Git·버전 관리",
-        "aliases": [
-          "버전 관리"
-        ]
-      },
-      {
-        "id": "domain:database",
-        "name": "데이터베이스·검색 엔진",
-        "aliases": [
-          "데이터 저장·검색"
-        ]
-      },
-      {
-        "id": "domain:operations",
-        "name": "시스템·네트워크 운영"
-      },
-      {
-        "id": "domain:environment",
-        "name": "환경 설정·데스크톱",
-        "aliases": [
-          "설정·창·작업 관리"
-        ]
-      },
-      {
         "id": "domain:development",
-        "name": "개발·자동화",
+        "name": "Software Development",
         "aliases": [
+          "개발·자동화",
           "Development",
           "map-13",
           "개발 도구",
           "개발·실행·보안"
         ]
+      },
+      {
+        "id": "domain:vcs",
+        "name": "Version Control & Collaboration",
+        "aliases": [
+          "Git·버전 관리",
+          "버전 관리"
+        ]
+      },
+      {
+        "id": "domain:container",
+        "name": "Container"
+      },
+      {
+        "id": "domain:environment",
+        "name": "Developer Environment",
+        "aliases": [
+          "환경 설정·데스크톱",
+          "설정·창·작업 관리"
+        ]
+      },
+      {
+        "id": "domain:desktop",
+        "name": "Desktop & Workspace"
+      },
+      {
+        "id": "domain:network",
+        "name": "Network & API"
+      },
+      {
+        "id": "domain:infrastructure",
+        "name": "Infrastructure & Delivery",
+        "aliases": [
+          "domain:operations",
+          "시스템·네트워크 운영"
+        ]
+      },
+      {
+        "id": "domain:database",
+        "name": "Data",
+        "aliases": [
+          "데이터베이스·검색 엔진",
+          "데이터 저장·검색"
+        ]
+      },
+      {
+        "id": "domain:observability",
+        "name": "Observability"
       }
     ]
   },
