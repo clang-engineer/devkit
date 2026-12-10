@@ -140,7 +140,9 @@ Orchestration : 여러 실행 환경·작업의 조정
 | Agent Bundles | ECC | 여러 확장 요소의 패키징 |
 | Agent Orchestration | Orca, workmux | 세션·작업 조정 |
 
-하나의 프로젝트가 여러 역할을 제공할 수 있다. DuckDB, rg, jq 같은 범용 처리 도구는 에이전트가 호출하더라도 기존 기능 분야에 유지한다. 실제 인기 순위는 [Rankings](https://clang-engineer.github.io/rankings/)에서 확인하고, 사용법은 [코딩 에이전트 보조 도구](cheatsheets/coding-agent-tools.md)를 참고한다.
+공통 분류는 Core(LLM, Agent Runtime), Harness / Extensions(Rules & Prompts, Skills, Tools, MCP, Hooks & Plugins, Memory & Context), Bundles, Orchestration으로 구성한다. 위 일곱 탐색 분야는 이 개념 구조를 프로젝트 검색에 적용한 분류이며, LLM 자체를 별도 수집 분야로 추가한다는 뜻은 아니다.
+
+하나의 프로젝트가 여러 역할을 제공할 수 있다. 주목적과 제공 인터페이스를 분리한다. 예를 들어 Context7은 문서 조회 기능을 MCP 또는 네이티브 확장으로 제공하고, RTK는 출력 압축 도구를 런타임 확장으로 연결할 수 있다. 여러 인터페이스를 제공한다는 이유만으로 Bundle로 분류하지 않는다. DuckDB, rg, jq 같은 범용 처리 도구는 에이전트가 호출하더라도 기존 기능 분야에 유지한다. 실제 인기 순위는 [Rankings](https://clang-engineer.github.io/radar/)에서 확인하고, 사용법은 [코딩 에이전트 보조 도구](cheatsheets/coding-agent-tools.md)를 참고한다.
 
 ## 6. 새 도구를 살펴볼 때
 
