@@ -140,7 +140,34 @@ Orchestration : 여러 실행 환경·작업의 조정
 | Agent Bundles | ECC | 여러 확장 요소의 패키징 |
 | Agent Orchestration | Orca, workmux | 세션·작업 조정 |
 
-공통 분류는 Core(LLM, Agent Runtime), Harness / Extensions(Rules & Prompts, Skills, Tools, MCP, Hooks & Plugins, Memory & Context), Bundles, Orchestration으로 구성한다. 위 일곱 탐색 분야는 이 개념 구조를 프로젝트 검색에 적용한 분류이며, LLM 자체를 별도 수집 분야로 추가한다는 뜻은 아니다.
+### 공통 분류 체계
+
+```text
+AI Agent Ecosystem
+├── Core
+│   ├── LLM
+│   └── Agent Runtime
+├── Harness / Extensions
+│   ├── Rules & Prompts
+│   ├── Skills
+│   ├── Tools
+│   ├── MCP
+│   ├── Hooks & Plugins
+│   └── Memory & Context
+├── Bundles
+└── Orchestration
+```
+
+이 Tree는 생태계의 탐색 축이며 구현상의 포함 관계를 강제하지 않는다. Harness는 런타임 자체를 포함할 수 있으며, 위 일곱 탐색 분야는 이 개념 구조를 프로젝트 검색에 적용한 분류다. LLM 자체를 별도 수집 분야로 추가한다는 뜻은 아니다.
+
+| 저장소 | 역할 |
+|---|---|
+| [ecosystem-rankings](https://github.com/clang-engineer/ecosystem-rankings) / [Radar](https://clang-engineer.github.io/radar/) | 분야별 발견·트렌드 추적 |
+| [Devkit](https://github.com/clang-engineer/devkit) | 도구의 발전·대체·보완 관계 및 사용법 |
+| [블로그](https://github.com/clang-engineer/clang-engineer.github.io) | 개념·비교·활용 경험 |
+| [Dotfiles](https://github.com/clang-engineer/dotfiles) | 개인 환경의 도입·평가·설정 |
+
+이 문서는 공통 개념 분류의 참조점이다. 각 저장소는 목적에 맞는 세부 분류를 유지하되, 동일한 프로젝트의 주목적과 인터페이스를 혼동하지 않는다.
 
 하나의 프로젝트가 여러 역할을 제공할 수 있다. 주목적과 제공 인터페이스를 분리한다. 예를 들어 Context7은 문서 조회 기능을 MCP 또는 네이티브 확장으로 제공하고, RTK는 출력 압축 도구를 런타임 확장으로 연결할 수 있다. 여러 인터페이스를 제공한다는 이유만으로 Bundle로 분류하지 않는다. DuckDB, rg, jq 같은 범용 처리 도구는 에이전트가 호출하더라도 기존 기능 분야에 유지한다. 실제 인기 순위는 [Rankings](https://clang-engineer.github.io/radar/)에서 확인하고, 사용법은 [코딩 에이전트 보조 도구](cheatsheets/coding-agent-tools.md)를 참고한다.
 
