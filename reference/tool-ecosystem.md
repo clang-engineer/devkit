@@ -113,6 +113,35 @@ Yazi    → ya pkg(Manager) / Flavor(Appearance) / awesome-yazi(Discovery)
 
 **주의:** 위 사례들은 같은 성숙도를 뜻하지 않는다. Yazi의 플러그인, Harlequin의 어댑터, Television의 채널은 확장 단위가 다르다. Atuin은 확장 가능한 제품으로 발전하는 사례이지, 동일한 수준의 플러그인 생태계가 확인된 사례로 분류하지 않는다.
 
+## AI 에이전트의 확장 생태계
+
+```text
+사용자 요청
+    ↓
+Agent Runtime / Harness (Pi, OMP, OpenCode 등)
+    ├─ LLM ↔ Context / Memory
+    ├─ Rules / Prompts / Skills  : 판단·작업 지침
+    ├─ Tools / MCP              : 실행·외부 기능 연결
+    └─ Hooks / Plugins          : 이벤트·런타임 확장
+    ↑
+Bundles : 여러 확장 요소의 구성·배포
+Orchestration : 여러 실행 환경·작업의 조정
+```
+
+이 관계도는 책임을 구분하기 위한 모델이며, 제품별 구현 경계는 다르다. 런타임은 모델 호출, 도구 실행, 결과 전달과 세션 상태를 관리한다. Skills는 지침과 선택적 실행 자원을 제공하고, MCP는 외부 기능을 연결하는 프로토콜이다. 설치만으로 모든 기능이 자동 선택되는 것은 아니다.
+
+| 탐색 분야 | 대표 사례 | 확장 역할 |
+|---|---|---|
+| Agent Runtimes | Pi, OMP, OpenCode | 에이전트 실행 |
+| Agent Skills | Impeccable, Superpowers | 작업 방법 |
+| Agent Tools | RTK, Graphify | 실행·분석 능력 |
+| MCP Servers | Context7, Serena | 외부 기능 연결 |
+| Agent Extensions | 런타임 플러그인, Hooks, Memory | 실행 환경 확장 |
+| Agent Bundles | ECC | 여러 확장 요소의 패키징 |
+| Agent Orchestration | Orca, workmux | 세션·작업 조정 |
+
+하나의 프로젝트가 여러 역할을 제공할 수 있다. DuckDB, rg, jq 같은 범용 처리 도구는 에이전트가 호출하더라도 기존 기능 분야에 유지한다. 실제 인기 순위는 [Rankings](https://clang-engineer.github.io/rankings/)에서 확인하고, 사용법은 [코딩 에이전트 보조 도구](cheatsheets/coding-agent-tools.md)를 참고한다.
+
 ## 6. 새 도구를 살펴볼 때
 
 1. **Core:** 무엇을 해결하며 기본 기능의 경계는 어디인가?
