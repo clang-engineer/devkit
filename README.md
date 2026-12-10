@@ -12,6 +12,84 @@ Explore tools by purpose, discover their relationships, and find practical comma
 - [Terminal explorer (cmdtreemap)](cmdtreemap/README.md)
 - [Reusable templates](templates/README.md)
 
+## Developer ecosystems
+
+A high-level map of complementary tool families, with representative projects.
+These are conceptual groupings, not an exhaustive inventory or installation list.
+The same project may serve multiple roles; the catalog remains the source of truth for interactive classifications.
+
+```text
+AI Agent Ecosystem
+├── Core
+│   ├── LLM                    Claude, GPT, Gemini
+│   └── Agent Runtime          Pi, OMP, OpenCode, Codex
+├── Harness / Extensions
+│   ├── Rules & Prompts        AGENTS.md, Ponytail
+│   ├── Skills                 Impeccable, Superpowers, OpenSpec skills
+│   ├── Tools                  RTK, Graphify, agent-browser
+│   ├── MCP                    Context7, Serena
+│   ├── Hooks & Plugins        Pi extensions, OpenCode plugins
+│   └── Memory & Context       codebase-memory-mcp, Headroom
+├── Bundles                    ECC, oh-my-opencode
+└── Orchestration              workmux, Orca
+
+Terminal Ecosystem
+├── Terminal Emulators         Ghostty, Kitty, Alacritty
+├── Shells                     Fish, Zsh, Bash, Nushell
+├── Shell Prompts              Starship, Oh My Posh
+├── Terminal Multiplexers      tmux, Zellij, Herdr
+├── Shell Plugins              fzf.fish, zsh-autosuggestions
+└── Search & Navigation        fzf, fd, ripgrep, zoxide, Yazi
+
+Editor Ecosystem
+├── Editors                    Vim, Neovim, Helix, VS Code
+├── Language Servers           clangd, rust-analyzer, gopls
+├── Syntax Parsers             Tree-sitter
+├── Debug Adapters             debugpy, codelldb
+├── Plugins                    Telescope, nvim-dap
+└── Distributions              LazyVim, AstroNvim, NvChad
+
+Container Ecosystem
+├── Container Runtimes         containerd, CRI-O, runc
+├── Image Builders             BuildKit, Buildah
+├── Registries                 Harbor, Distribution
+├── Orchestration              Kubernetes, Docker Compose
+├── Management Tools           Docker CLI, lazydocker, k9s
+└── Security & Analysis        Trivy, dive
+
+Developer Environment Ecosystem
+├── Package Managers           Homebrew, Scoop, apt
+├── Runtime Managers           mise, asdf
+├── Dotfile Managers           chezmoi, GNU Stow
+├── Task Runners               just, Task
+├── Environment Managers       direnv, Devbox
+└── Secrets Managers           sops, Infisical
+
+Data Ecosystem
+├── Databases                  PostgreSQL, DuckDB, SQLite
+├── Search Engines             Elasticsearch, OpenSearch
+├── Data Processing            Spark, Polars
+├── Data Integration           Airbyte, Logstash
+├── Database Clients           Harlequin, DBeaver
+└── Visualization              Superset, Metabase
+
+Observability Ecosystem
+├── Metrics                    Prometheus
+├── Logs                       Loki, Elasticsearch
+├── Traces                     Jaeger, Tempo
+├── Collectors                 OpenTelemetry Collector, Fluent Bit
+├── Visualization              Grafana, Kibana
+└── Alerting                   Alertmanager
+```
+
+LLMs, specifications, and interfaces appear where they explain the ecosystem,
+even when they are not standalone tools tracked by the catalog.
+Agent-specific integrations are classified by primary purpose, not merely by
+whether they expose MCP, a CLI, or a plugin.
+
+See the [tool ecosystem map](reference/tool-ecosystem.md) for extension
+relationships and [Radar](https://clang-engineer.github.io/radar/) for trends.
+
 ## How it works
 
 ```text
