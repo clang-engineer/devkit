@@ -6284,6 +6284,19 @@
     ],
     "guides": [
       {
+        "slug": "coding-agent-tools",
+        "name": "코딩 에이전트 보조 도구",
+        "desc": "Context7·Graphify·RTK·Ponytail을 언제 쓰고 어떻게 호출하는지 정리한다.",
+        "official": [],
+        "custom": {
+          "label": "코딩 에이전트 보조 도구 — 사용법",
+          "url": "https://github.com/clang-engineer/devkit/blob/main/reference/cheatsheets/coding-agent-tools.md"
+        },
+        "file": "coding-agent-tools.md",
+        "kind": "guide",
+        "related_tools": []
+      },
+      {
         "slug": "shell",
         "name": "Shell",
         "desc": "Bash set 옵션, 리다이렉션, job 관리처럼 셸 공통 흐름을 정리한다.",
