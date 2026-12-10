@@ -29,6 +29,7 @@
 ├─ 프로세스·포트     → pgrep / lsof / ss
 ├─ Linux 서비스      → systemctl / journalctl
 ├─ 컨테이너 실행     → docker
+├─ macOS 디스크 정리  → Mole (`mo`; 삭제 전 `--dry-run`)
 ├─ 이미지 레이어 분석 → dive
 └─ Kubernetes 운영   → kubectl / k9s
 
