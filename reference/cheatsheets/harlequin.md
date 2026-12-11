@@ -196,6 +196,20 @@ harlequin -P local-postgres -d example_db # 프로필은 유지하고 DB만 변�
 
 실행·복사 키는 **현재 포커스**, 테이블 목록은 **카탈로그 갱신·트랜잭션**, 접속 문제는 **Adapter·실제 DB**를 차례로 확인한다. `SELECT current_database();`로 PostgreSQL 연결 대상을 확인할 수 있다.
 
+### Homebrew 설치에서 공유 라이브러리를 찾지 못할 때
+
+`ImportError: dlopen(...)`과 함께 `Library not loaded: .../libsimdjson.34.dylib`가 나오고 설치된 simdjson에는 다른 번호의 라이브러리만 있다면, Harlequin이 DB에 접속하기 **전** Arrow의 native 의존성을 로드하지 못한 것이다. 프로필·비밀번호를 바꾸거나 `.39.dylib`를 `.34.dylib`로 가짜 링크하지 않는다.
+
+```sh
+brew linkage --test apache-arrow
+brew upgrade apache-arrow
+brew linkage --test apache-arrow
+brew linkage --test harlequin
+harlequin --version
+```
+
+`brew upgrade apache-arrow`는 설치된 관련 의존성과 Harlequin까지 업그레이드할 수 있다. `--version`은 실행·Adapter 로드만 확인하며 DB 접속 여부는 확인하지 않는다. [Homebrew upgrade·linkage 문서](https://github.com/Homebrew/brew/blob/main/docs/Manpage.md).
+
 상세: [키 입력 문제](https://harlequin.sh/docs/troubleshooting/key-bindings) · [복사·붙여넣기 문제](https://harlequin.sh/docs/troubleshooting/copying-and-pasting).
 
 ## 관련 문서
