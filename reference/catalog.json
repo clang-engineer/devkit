@@ -3543,6 +3543,31 @@
             "name": "innernet",
             "description": "WireGuard 기반 사설 네트워크의 피어와 주소 관리를 지원한다.",
             "url": "https://github.com/tonarino/innernet"
+          },
+          {
+            "name": "wg-easy",
+            "description": "WireGuard 서버와 피어 설정을 관리하는 웹 UI.",
+            "url": "https://github.com/wg-easy/wg-easy"
+          },
+          {
+            "name": "wgdashboard",
+            "description": "WireGuard 설정과 연결 상태를 관리하는 웹 UI.",
+            "url": "https://github.com/WGDashboard/WGDashboard"
+          },
+          {
+            "name": "wg-portal",
+            "description": "WireGuard 피어와 사용자 설정을 관리하는 웹 도구.",
+            "url": "https://github.com/h44z/wg-portal"
+          },
+          {
+            "name": "firezone",
+            "description": "WireGuard 기반 리소스 접근 관리 솔루션.",
+            "url": "https://github.com/firezone/firezone"
+          },
+          {
+            "name": "defguard",
+            "description": "WireGuard 기반 VPN과 사용자 인증을 관리하는 솔루션.",
+            "url": "https://github.com/DefGuard/defguard"
           }
         ],
         "relations": [
@@ -3617,6 +3642,46 @@
             "group": "mesh-vpn",
             "solution": "기기 간 사설 오버레이 연결을 제공하는 대안이다.",
             "boundary": "프로토콜, 제어 구조, 플랫폼 지원 및 운영 비용은 서로 다르다."
+          },
+          {
+            "from": "wireguard",
+            "to": "wg-easy",
+            "relation": "complement",
+            "group": "wireguard-management",
+            "solution": "WireGuard 서버와 피어 설정을 관리하는 웹 UI.",
+            "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+          },
+          {
+            "from": "wireguard",
+            "to": "wgdashboard",
+            "relation": "complement",
+            "group": "wireguard-management",
+            "solution": "WireGuard 설정과 연결 상태를 관리하는 웹 UI.",
+            "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+          },
+          {
+            "from": "wireguard",
+            "to": "wg-portal",
+            "relation": "complement",
+            "group": "wireguard-management",
+            "solution": "WireGuard 피어와 사용자 설정을 관리하는 웹 도구.",
+            "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+          },
+          {
+            "from": "wireguard",
+            "to": "firezone",
+            "relation": "complement",
+            "group": "access-management",
+            "solution": "WireGuard 기반 리소스 접근 관리 솔루션.",
+            "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
+          },
+          {
+            "from": "wireguard",
+            "to": "defguard",
+            "relation": "complement",
+            "group": "access-management",
+            "solution": "WireGuard 기반 VPN과 사용자 인증을 관리하는 솔루션.",
+            "boundary": "WireGuard 프로토콜 자체를 대체하지 않는다."
           }
         ],
         "discovery_links": [
